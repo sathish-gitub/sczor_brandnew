@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { Eye, IdCard, Search } from "lucide-react";
+import { Eye, IdCard, IndianRupee, Percent, RefreshCw, Search, UserCheck, UserX } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ExportButtons } from "@/components/reports/ExportButtons";
@@ -45,7 +45,110 @@ type MembershipListItem = {
 
 type PlanOption = { id: string; name: string };
 
+type MembershipKpis = {
+  totalSales: { count: number; amount: number; label: string };
+  activeMembers: { count: number; label: string };
+  expiredMembers: { count: number; label: string };
+  revenue: { total: number; gst: number; label: string };
+  renewals: { count: number; label: string };
+  discounts: { amount: number; label: string };
+};
+
 const STATUS_FILTER_OPTIONS = ["", ...MEMBERSHIP_EFFECTIVE_STATE_VALUES] as const;
+
+function formatCompactCurrency(value: number) {
+  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
+}
+
+/** Six KPI cards, same visual style as the dashboard's stat cards, shown above the memberships list. */
+function MembershipKpiCards() {
+  const [kpis, setKpis] = useState<MembershipKpis | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function load() {
+      const response = await fetch("/api/memberships/kpis", { cache: "no-store" });
+      const payload = (await response.json().catch(() => null)) as MembershipKpis | null;
+      if (active && response.ok && payload) {
+        setKpis(payload);
+      }
+    }
+
+    load();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const cards = [
+    {
+      key: "sales",
+      label: "Total Membership Sales",
+      value: kpis ? `${kpis.totalSales.count} (${formatCompactCurrency(kpis.totalSales.amount)})` : "—",
+      sub: kpis?.totalSales.label ?? "This month",
+      icon: IdCard,
+    },
+    {
+      key: "active",
+      label: "Active Members",
+      value: kpis ? String(kpis.activeMembers.count) : "—",
+      sub: kpis?.activeMembers.label ?? "Today",
+      icon: UserCheck,
+    },
+    {
+      key: "expired",
+      label: "Expired Members",
+      value: kpis ? String(kpis.expiredMembers.count) : "—",
+      sub: kpis?.expiredMembers.label ?? "Today",
+      icon: UserX,
+    },
+    {
+      key: "revenue",
+      label: "Membership Revenue",
+      value: kpis ? formatCompactCurrency(kpis.revenue.total) : "—",
+      sub: kpis ? `${kpis.revenue.label} · incl. ${formatCompactCurrency(kpis.revenue.gst)} GST` : "This month",
+      icon: IndianRupee,
+    },
+    {
+      key: "renewals",
+      label: "Renewals This Month",
+      value: kpis ? String(kpis.renewals.count) : "—",
+      sub: kpis?.renewals.label ?? "This month",
+      icon: RefreshCw,
+    },
+    {
+      key: "discounts",
+      label: "Membership Discounts Given",
+      value: kpis ? formatCompactCurrency(kpis.discounts.amount) : "—",
+      sub: kpis?.discounts.label ?? "This month",
+      icon: Percent,
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {cards.map((card) => {
+        const Icon = card.icon;
+        return (
+          <div key={card.key} className="rounded-xl border border-[var(--border)] bg-white p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[13px] font-medium text-[var(--muted)]">{card.label}</p>
+                <p className="mt-2 text-xl font-bold leading-none text-[var(--foreground)]">{card.value}</p>
+                <p className="mt-2 text-xs font-medium text-[var(--muted)]">{card.sub}</p>
+              </div>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-[var(--primary)]">
+                <Icon className="h-5 w-5" />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function MembershipsListPage() {
   const { data: session } = useSession();
@@ -216,6 +319,8 @@ export default function MembershipsListPage() {
           </div>
         }
       />
+
+      <MembershipKpiCards />
 
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-white p-3">
         <div className="relative">

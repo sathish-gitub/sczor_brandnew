@@ -158,6 +158,11 @@ const membershipsSection: SidebarSection = {
       label: "Plans",
       icon: WalletCards,
     },
+    {
+      href: "/memberships/reports",
+      label: "Reports",
+      icon: BarChart3,
+    },
   ],
 };
 
@@ -178,6 +183,11 @@ const membershipsSectionReadOnly: SidebarSection = {
       href: "/memberships/plans",
       label: "Plans",
       icon: WalletCards,
+    },
+    {
+      href: "/memberships/reports",
+      label: "Reports",
+      icon: BarChart3,
     },
   ],
 };
