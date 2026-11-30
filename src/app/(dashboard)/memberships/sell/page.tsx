@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Search, UserPlus } from "lucide-react";
 
@@ -74,6 +75,8 @@ const NEW_CUSTOMER_DEFAULTS = { mobile: "", name: "", email: "", dateOfBirth: ""
 export default function SellMembershipPage() {
   const { data: session } = useSession();
   const { showToast } = useToast();
+  const searchParams = useSearchParams();
+  const prefillCustomerId = searchParams.get("customerId");
 
   const [step, setStep] = useState<Step>("customer");
 
@@ -154,6 +157,34 @@ export default function SellMembershipPage() {
       clearTimeout(timer);
     };
   }, [search, isOwner, selectedCustomer]);
+
+  useEffect(() => {
+    if (!isOwner || !prefillCustomerId || selectedCustomer) {
+      return;
+    }
+
+    let active = true;
+
+    async function loadPrefillCustomer() {
+      const response = await fetch(`/api/memberships/customers?customerId=${encodeURIComponent(prefillCustomerId!)}`, {
+        cache: "no-store",
+      });
+      const payload = (await response.json().catch(() => null)) as { items?: CustomerSearchItem[] } | null;
+
+      if (!active) return;
+      const match = payload?.items?.[0];
+      if (match) {
+        setSelectedCustomer(match);
+      }
+    }
+
+    loadPrefillCustomer();
+
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOwner, prefillCustomerId]);
 
   if (!isOwner) {
     return <EmptyState title="Only the owner can sell memberships" description="Ask the salon owner to sell a new membership." />;

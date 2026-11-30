@@ -28,20 +28,23 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const search = url.searchParams.get("search")?.trim() ?? "";
+  const customerId = url.searchParams.get("customerId")?.trim() ?? "";
 
-  if (search.length < 2) {
+  if (!customerId && search.length < 2) {
     return NextResponse.json({ items: [] });
   }
 
   try {
     const customers = await prisma.customer.findMany({
-      where: {
-        tenantId,
-        OR: [
-          { name: { contains: search, mode: "insensitive" } },
-          { mobile: { contains: search } },
-        ],
-      },
+      where: customerId
+        ? { tenantId, id: customerId }
+        : {
+            tenantId,
+            OR: [
+              { name: { contains: search, mode: "insensitive" } },
+              { mobile: { contains: search } },
+            ],
+          },
       take: 20,
       orderBy: { name: "asc" },
       include: {

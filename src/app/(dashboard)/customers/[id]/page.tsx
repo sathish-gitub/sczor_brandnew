@@ -2,14 +2,22 @@
 
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, Download, Pencil } from "lucide-react";
 
 import { CustomerCard } from "@/components/customers/CustomerCard";
 import { LoyaltyCard } from "@/components/customers/LoyaltyCard";
 import { StatusBadge } from "@/components/appointments/StatusBadge";
+import { MembershipCardPreview } from "@/components/memberships/MembershipCardPreview";
+import { MembershipTermTimeline, type MembershipTimelineStatusLog, type MembershipTimelineTerm } from "@/components/memberships/MembershipTermTimeline";
+import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
+import { useToast } from "@/components/ui/Toast";
+import { useAccess } from "@/contexts/AccessContext";
 import { combinedServiceNames, distinctStaffLabel } from "@/lib/appointmentDisplay";
-import { formatClockTime12Hour } from "@/lib/time";
+import { MEMBERSHIP_DURATION_INFO, type MembershipDuration } from "@/lib/memberships";
+import { MEMBERSHIP_EFFECTIVE_STATE_LABELS, type MembershipEffectiveState } from "@/lib/membershipState";
+import { formatClockTime12Hour, formatISTDateDDMMYYYY } from "@/lib/time";
 
 type CustomerProfilePayload = {
   customer: {
@@ -55,7 +63,20 @@ type CustomerProfilePayload = {
   };
 };
 
-type TabKey = "appointments" | "invoices" | "notes";
+type TabKey = "appointments" | "invoices" | "notes" | "membership";
+
+type MembershipTerm = MembershipTimelineTerm & { planId: string; cardTheme: string | null };
+
+type CustomerMembership = {
+  id: string;
+  membershipCode: string;
+  mobile: string;
+  status: "ACTIVE" | "INACTIVE";
+  effectiveState: MembershipEffectiveState;
+  latestTerm: MembershipTerm | null;
+  terms: MembershipTerm[];
+  statusLogs: MembershipTimelineStatusLog[];
+};
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-IN", {
@@ -100,6 +121,10 @@ function ProfileSkeleton() {
 export default function CustomerProfilePage() {
   const params = useParams<{ id: string }>();
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
+  const access = useAccess();
+  const { showToast } = useToast();
+  const isOwner = session?.user?.role === "OWNER";
 
   const [activeTab, setActiveTab] = useState<TabKey>("appointments");
   const [profile, setProfile] = useState<CustomerProfilePayload["customer"] | null>(null);
@@ -111,6 +136,10 @@ export default function CustomerProfilePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notesDraft, setNotesDraft] = useState("");
+
+  const [membership, setMembership] = useState<CustomerMembership | null>(null);
+  const [membershipLoading, setMembershipLoading] = useState(false);
+  const [membershipBusy, setMembershipBusy] = useState(false);
   const [savingNotes, setSavingNotes] = useState(false);
 
   useEffect(() => {
@@ -169,6 +198,73 @@ export default function CustomerProfilePage() {
       active = false;
     };
   }, [params.id]);
+
+  async function loadMembership() {
+    setMembershipLoading(true);
+    const response = await fetch(`/api/customers/${params.id}/membership`, { cache: "no-store" });
+    const payload = (await response.json().catch(() => null)) as { membership?: CustomerMembership | null; error?: string } | null;
+    setMembershipLoading(false);
+
+    if (!response.ok) {
+      showToast({ variant: "error", title: "Unable to load membership", message: payload?.error });
+      return;
+    }
+
+    setMembership(payload?.membership ?? null);
+  }
+
+  useEffect(() => {
+    if (!access.membershipsEnabled) {
+      return;
+    }
+
+    let active = true;
+
+    async function run() {
+      setMembershipLoading(true);
+      const response = await fetch(`/api/customers/${params.id}/membership`, { cache: "no-store" });
+      const payload = (await response.json().catch(() => null)) as { membership?: CustomerMembership | null; error?: string } | null;
+
+      if (!active) return;
+
+      if (!response.ok) {
+        showToast({ variant: "error", title: "Unable to load membership", message: payload?.error });
+        setMembershipLoading(false);
+        return;
+      }
+
+      setMembership(payload?.membership ?? null);
+      setMembershipLoading(false);
+    }
+
+    run();
+
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.id, access.membershipsEnabled]);
+
+  async function changeMembershipStatus(nextStatus: "ACTIVE" | "INACTIVE") {
+    if (!membership) return;
+
+    setMembershipBusy(true);
+    const response = await fetch(`/api/memberships/${membership.id}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+
+    if (!response.ok) {
+      showToast({ variant: "error", title: "Unable to update status", message: payload?.error });
+      setMembershipBusy(false);
+      return;
+    }
+
+    await loadMembership();
+    setMembershipBusy(false);
+  }
 
   const successMessage = useMemo(() => {
     const value = searchParams.get("success");
@@ -313,6 +409,18 @@ export default function CustomerProfilePage() {
           >
             Notes
           </button>
+          {access.membershipsEnabled ? (
+            <button
+              type="button"
+              onClick={() => setActiveTab("membership")}
+              className={[
+                "inline-flex h-9 items-center justify-center rounded-lg px-3 text-sm font-semibold",
+                activeTab === "membership" ? "bg-[var(--primary)] text-white" : "bg-slate-100 text-[var(--foreground)]",
+              ].join(" ")}
+            >
+              Membership
+            </button>
+          ) : null}
         </div>
 
         {activeTab === "appointments" ? (
@@ -416,6 +524,95 @@ export default function CustomerProfilePage() {
               </button>
             </div>
           </div>
+        ) : null}
+
+        {activeTab === "membership" && access.membershipsEnabled ? (
+          membershipLoading ? (
+            <div className="h-48 animate-pulse rounded-xl border border-[var(--border)] bg-white" />
+          ) : !membership ? (
+            <div className="rounded-xl border border-dashed border-[var(--border)] px-4 py-12 text-center text-sm text-[var(--muted)]">
+              <p>No membership yet.</p>
+              {isOwner ? (
+                <Link
+                  href={`/memberships/sell?customerId=${profile.id}`}
+                  className="mt-3 inline-flex h-9 items-center justify-center rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--accent)]"
+                >
+                  Sell Membership
+                </Link>
+              ) : null}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {membership.mobile !== profile.mobile ? (
+                <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+                  Membership mobile on record: +91 {membership.mobile}
+                </p>
+              ) : null}
+
+              <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+                <div className="space-y-3">
+                  {membership.latestTerm ? (
+                    <MembershipCardPreview
+                      planName={membership.latestTerm.planName}
+                      cardTheme={membership.latestTerm.cardTheme ?? "GOLD"}
+                      duration={membership.latestTerm.duration as MembershipDuration}
+                      memberName={profile.name}
+                      membershipId={membership.membershipCode}
+                      validityLabel={
+                        membership.latestTerm.duration === "ONE_TIME"
+                          ? "Lifetime"
+                          : membership.latestTerm.expiryDate
+                            ? `Valid until ${formatISTDateDDMMYYYY(membership.latestTerm.expiryDate)}`
+                            : MEMBERSHIP_DURATION_INFO[membership.latestTerm.duration as MembershipDuration].label
+                      }
+                    />
+                  ) : null}
+
+                  <div className="rounded-xl border border-[var(--border)] bg-white p-4 text-sm">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold">
+                        {MEMBERSHIP_EFFECTIVE_STATE_LABELS[membership.effectiveState]}
+                      </span>
+                      {isOwner ? (
+                        <div className="flex items-center gap-3">
+                          {membership.status === "ACTIVE" ? (
+                            <ToggleSwitch
+                              checked
+                              onChange={() => changeMembershipStatus("INACTIVE")}
+                              disabled={membershipBusy}
+                              label="Make inactive"
+                            />
+                          ) : membership.effectiveState !== "EXPIRED" ? (
+                            <ToggleSwitch
+                              checked={false}
+                              onChange={() => changeMembershipStatus("ACTIVE")}
+                              disabled={membershipBusy}
+                              label="Make active"
+                            />
+                          ) : null}
+                          {membership.latestTerm?.duration !== "ONE_TIME" ? (
+                            <Link
+                              href={`/memberships/${membership.id}/renew`}
+                              className="text-xs font-semibold text-[var(--primary)] hover:underline"
+                            >
+                              Renew
+                            </Link>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+
+                <MembershipTermTimeline
+                  membershipCode={membership.membershipCode}
+                  effectiveState={membership.effectiveState}
+                  terms={membership.terms}
+                  statusLogs={membership.statusLogs}
+                />
+              </div>
+            </div>
+          )
         ) : null}
       </section>
 

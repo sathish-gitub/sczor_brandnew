@@ -63,3 +63,26 @@ export function getMembershipState(
 
   return hasFutureTerm ? "PENDING" : "EXPIRED";
 }
+
+export const MEMBERSHIP_TERM_STATE_VALUES = ["UPCOMING", "CURRENT", "ENDED"] as const;
+
+export type MembershipTermState = (typeof MEMBERSHIP_TERM_STATE_VALUES)[number];
+
+/** Per-term display state for timelines: whether a single term is the one running today, queued for later, or already over. */
+export function getMembershipTermState(
+  term: MembershipStateTermInput,
+  todayDateStr: string = todayISTDateString(),
+): MembershipTermState {
+  const start = dateStr(term.startDate);
+  const expiry = term.expiryDate ? dateStr(term.expiryDate) : null;
+
+  if (start > todayDateStr) {
+    return "UPCOMING";
+  }
+
+  if (expiry === null || expiry >= todayDateStr) {
+    return "CURRENT";
+  }
+
+  return "ENDED";
+}

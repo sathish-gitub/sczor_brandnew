@@ -11,6 +11,7 @@ import {
   Clock,
   CreditCard,
   FileText,
+  History,
   IdCard,
   LayoutDashboard,
   LogOut,
@@ -148,6 +149,11 @@ const membershipsSection: SidebarSection = {
       icon: ShoppingCart,
     },
     {
+      href: "/memberships/history",
+      label: "History",
+      icon: History,
+    },
+    {
       href: "/memberships/plans",
       label: "Plans",
       icon: WalletCards,
@@ -162,6 +168,11 @@ const membershipsSectionReadOnly: SidebarSection = {
       href: "/memberships",
       label: "Memberships",
       icon: IdCard,
+    },
+    {
+      href: "/memberships/history",
+      label: "History",
+      icon: History,
     },
     {
       href: "/memberships/plans",
