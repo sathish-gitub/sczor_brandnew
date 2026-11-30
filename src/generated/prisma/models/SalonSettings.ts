@@ -118,6 +118,7 @@ export type SalonSettingsMinAggregateOutputType = {
   smsEnabled: boolean | null
   whatsappEnabled: boolean | null
   emailEnabled: boolean | null
+  membershipsEnabled: boolean | null
 }
 
 export type SalonSettingsMaxAggregateOutputType = {
@@ -182,6 +183,7 @@ export type SalonSettingsMaxAggregateOutputType = {
   smsEnabled: boolean | null
   whatsappEnabled: boolean | null
   emailEnabled: boolean | null
+  membershipsEnabled: boolean | null
 }
 
 export type SalonSettingsCountAggregateOutputType = {
@@ -246,6 +248,7 @@ export type SalonSettingsCountAggregateOutputType = {
   smsEnabled: number
   whatsappEnabled: number
   emailEnabled: number
+  membershipsEnabled: number
   _all: number
 }
 
@@ -342,6 +345,7 @@ export type SalonSettingsMinAggregateInputType = {
   smsEnabled?: true
   whatsappEnabled?: true
   emailEnabled?: true
+  membershipsEnabled?: true
 }
 
 export type SalonSettingsMaxAggregateInputType = {
@@ -406,6 +410,7 @@ export type SalonSettingsMaxAggregateInputType = {
   smsEnabled?: true
   whatsappEnabled?: true
   emailEnabled?: true
+  membershipsEnabled?: true
 }
 
 export type SalonSettingsCountAggregateInputType = {
@@ -470,6 +475,7 @@ export type SalonSettingsCountAggregateInputType = {
   smsEnabled?: true
   whatsappEnabled?: true
   emailEnabled?: true
+  membershipsEnabled?: true
   _all?: true
 }
 
@@ -621,6 +627,7 @@ export type SalonSettingsGroupByOutputType = {
   smsEnabled: boolean
   whatsappEnabled: boolean
   emailEnabled: boolean
+  membershipsEnabled: boolean
   _count: SalonSettingsCountAggregateOutputType | null
   _avg: SalonSettingsAvgAggregateOutputType | null
   _sum: SalonSettingsSumAggregateOutputType | null
@@ -708,6 +715,7 @@ export type SalonSettingsWhereInput = {
   smsEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   whatsappEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   emailEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
+  membershipsEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
 }
 
@@ -773,6 +781,7 @@ export type SalonSettingsOrderByWithRelationInput = {
   smsEnabled?: Prisma.SortOrder
   whatsappEnabled?: Prisma.SortOrder
   emailEnabled?: Prisma.SortOrder
+  membershipsEnabled?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
 }
 
@@ -841,6 +850,7 @@ export type SalonSettingsWhereUniqueInput = Prisma.AtLeast<{
   smsEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   whatsappEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   emailEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
+  membershipsEnabled?: Prisma.BoolFilter<"SalonSettings"> | boolean
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
 }, "id" | "tenantId">
 
@@ -906,6 +916,7 @@ export type SalonSettingsOrderByWithAggregationInput = {
   smsEnabled?: Prisma.SortOrder
   whatsappEnabled?: Prisma.SortOrder
   emailEnabled?: Prisma.SortOrder
+  membershipsEnabled?: Prisma.SortOrder
   _count?: Prisma.SalonSettingsCountOrderByAggregateInput
   _avg?: Prisma.SalonSettingsAvgOrderByAggregateInput
   _max?: Prisma.SalonSettingsMaxOrderByAggregateInput
@@ -978,6 +989,7 @@ export type SalonSettingsScalarWhereWithAggregatesInput = {
   smsEnabled?: Prisma.BoolWithAggregatesFilter<"SalonSettings"> | boolean
   whatsappEnabled?: Prisma.BoolWithAggregatesFilter<"SalonSettings"> | boolean
   emailEnabled?: Prisma.BoolWithAggregatesFilter<"SalonSettings"> | boolean
+  membershipsEnabled?: Prisma.BoolWithAggregatesFilter<"SalonSettings"> | boolean
 }
 
 export type SalonSettingsCreateInput = {
@@ -1041,6 +1053,7 @@ export type SalonSettingsCreateInput = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
   tenant: Prisma.TenantCreateNestedOneWithoutSettingsInput
 }
 
@@ -1106,6 +1119,7 @@ export type SalonSettingsUncheckedCreateInput = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
 }
 
 export type SalonSettingsUpdateInput = {
@@ -1169,6 +1183,7 @@ export type SalonSettingsUpdateInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenant?: Prisma.TenantUpdateOneRequiredWithoutSettingsNestedInput
 }
 
@@ -1234,6 +1249,7 @@ export type SalonSettingsUncheckedUpdateInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SalonSettingsCreateManyInput = {
@@ -1298,6 +1314,7 @@ export type SalonSettingsCreateManyInput = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
 }
 
 export type SalonSettingsUpdateManyMutationInput = {
@@ -1361,6 +1378,7 @@ export type SalonSettingsUpdateManyMutationInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SalonSettingsUncheckedUpdateManyInput = {
@@ -1425,6 +1443,7 @@ export type SalonSettingsUncheckedUpdateManyInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SalonSettingsNullableScalarRelationFilter = {
@@ -1494,6 +1513,7 @@ export type SalonSettingsCountOrderByAggregateInput = {
   smsEnabled?: Prisma.SortOrder
   whatsappEnabled?: Prisma.SortOrder
   emailEnabled?: Prisma.SortOrder
+  membershipsEnabled?: Prisma.SortOrder
 }
 
 export type SalonSettingsAvgOrderByAggregateInput = {
@@ -1573,6 +1593,7 @@ export type SalonSettingsMaxOrderByAggregateInput = {
   smsEnabled?: Prisma.SortOrder
   whatsappEnabled?: Prisma.SortOrder
   emailEnabled?: Prisma.SortOrder
+  membershipsEnabled?: Prisma.SortOrder
 }
 
 export type SalonSettingsMinOrderByAggregateInput = {
@@ -1637,6 +1658,7 @@ export type SalonSettingsMinOrderByAggregateInput = {
   smsEnabled?: Prisma.SortOrder
   whatsappEnabled?: Prisma.SortOrder
   emailEnabled?: Prisma.SortOrder
+  membershipsEnabled?: Prisma.SortOrder
 }
 
 export type SalonSettingsSumOrderByAggregateInput = {
@@ -1747,6 +1769,7 @@ export type SalonSettingsCreateWithoutTenantInput = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
 }
 
 export type SalonSettingsUncheckedCreateWithoutTenantInput = {
@@ -1810,6 +1833,7 @@ export type SalonSettingsUncheckedCreateWithoutTenantInput = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
 }
 
 export type SalonSettingsCreateOrConnectWithoutTenantInput = {
@@ -1889,6 +1913,7 @@ export type SalonSettingsUpdateWithoutTenantInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SalonSettingsUncheckedUpdateWithoutTenantInput = {
@@ -1952,6 +1977,7 @@ export type SalonSettingsUncheckedUpdateWithoutTenantInput = {
   smsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   whatsappEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   emailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  membershipsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -2018,6 +2044,7 @@ export type SalonSettingsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salonSettings"]>
 
@@ -2083,6 +2110,7 @@ export type SalonSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salonSettings"]>
 
@@ -2148,6 +2176,7 @@ export type SalonSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["salonSettings"]>
 
@@ -2213,9 +2242,10 @@ export type SalonSettingsSelectScalar = {
   smsEnabled?: boolean
   whatsappEnabled?: boolean
   emailEnabled?: boolean
+  membershipsEnabled?: boolean
 }
 
-export type SalonSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "onboardingStep1Done" | "loyaltyPointsPerRupee" | "rupeePerPoint" | "minPointsToRedeem" | "maxRedeemPercent" | "pointsExpiryEnabled" | "pointsExpiryMonths" | "silverThreshold" | "goldThreshold" | "platinumThreshold" | "slotDurationMinutes" | "defaultPaidLeavesPerMonth" | "payrollDayMethod" | "mondayEnabled" | "mondayOpen" | "mondayClose" | "mondayBreak" | "tuesdayEnabled" | "tuesdayOpen" | "tuesdayClose" | "tuesdayBreak" | "wednesdayEnabled" | "wednesdayOpen" | "wednesdayClose" | "wednesdayBreak" | "thursdayEnabled" | "thursdayOpen" | "thursdayClose" | "thursdayBreak" | "fridayEnabled" | "fridayOpen" | "fridayClose" | "fridayBreak" | "saturdayEnabled" | "saturdayOpen" | "saturdayClose" | "saturdayBreak" | "sundayEnabled" | "sundayOpen" | "sundayClose" | "sundayBreak" | "gstEnabled" | "gstRate" | "taxLabel" | "currency" | "currencySymbol" | "invoicePrefix" | "invoiceNumberFormat" | "invoiceStartNumber" | "invoiceFooter" | "invoiceTerms" | "cashEnabled" | "upiEnabled" | "cardEnabled" | "walletEnabled" | "upiId" | "smsEnabled" | "whatsappEnabled" | "emailEnabled", ExtArgs["result"]["salonSettings"]>
+export type SalonSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "onboardingStep1Done" | "loyaltyPointsPerRupee" | "rupeePerPoint" | "minPointsToRedeem" | "maxRedeemPercent" | "pointsExpiryEnabled" | "pointsExpiryMonths" | "silverThreshold" | "goldThreshold" | "platinumThreshold" | "slotDurationMinutes" | "defaultPaidLeavesPerMonth" | "payrollDayMethod" | "mondayEnabled" | "mondayOpen" | "mondayClose" | "mondayBreak" | "tuesdayEnabled" | "tuesdayOpen" | "tuesdayClose" | "tuesdayBreak" | "wednesdayEnabled" | "wednesdayOpen" | "wednesdayClose" | "wednesdayBreak" | "thursdayEnabled" | "thursdayOpen" | "thursdayClose" | "thursdayBreak" | "fridayEnabled" | "fridayOpen" | "fridayClose" | "fridayBreak" | "saturdayEnabled" | "saturdayOpen" | "saturdayClose" | "saturdayBreak" | "sundayEnabled" | "sundayOpen" | "sundayClose" | "sundayBreak" | "gstEnabled" | "gstRate" | "taxLabel" | "currency" | "currencySymbol" | "invoicePrefix" | "invoiceNumberFormat" | "invoiceStartNumber" | "invoiceFooter" | "invoiceTerms" | "cashEnabled" | "upiEnabled" | "cardEnabled" | "walletEnabled" | "upiId" | "smsEnabled" | "whatsappEnabled" | "emailEnabled" | "membershipsEnabled", ExtArgs["result"]["salonSettings"]>
 export type SalonSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
@@ -2293,6 +2323,7 @@ export type $SalonSettingsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     smsEnabled: boolean
     whatsappEnabled: boolean
     emailEnabled: boolean
+    membershipsEnabled: boolean
   }, ExtArgs["result"]["salonSettings"]>
   composites: {}
 }
@@ -2778,6 +2809,7 @@ export interface SalonSettingsFieldRefs {
   readonly smsEnabled: Prisma.FieldRef<"SalonSettings", 'Boolean'>
   readonly whatsappEnabled: Prisma.FieldRef<"SalonSettings", 'Boolean'>
   readonly emailEnabled: Prisma.FieldRef<"SalonSettings", 'Boolean'>
+  readonly membershipsEnabled: Prisma.FieldRef<"SalonSettings", 'Boolean'>
 }
     
 

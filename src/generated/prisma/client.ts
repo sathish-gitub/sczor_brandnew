@@ -191,3 +191,38 @@ export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
  * 
  */
 export type RateLimitAttempt = Prisma.RateLimitAttemptModel
+/**
+ * Model MembershipPlan
+ * 
+ */
+export type MembershipPlan = Prisma.MembershipPlanModel
+/**
+ * Model MembershipPlanPrice
+ * 
+ */
+export type MembershipPlanPrice = Prisma.MembershipPlanPriceModel
+/**
+ * Model MembershipPlanItem
+ * 
+ */
+export type MembershipPlanItem = Prisma.MembershipPlanItemModel
+/**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model MembershipTerm
+ * 
+ */
+export type MembershipTerm = Prisma.MembershipTermModel
+/**
+ * Model MembershipStatusLog
+ * 
+ */
+export type MembershipStatusLog = Prisma.MembershipStatusLogModel
+/**
+ * Model MembershipInvoiceCounter
+ * 
+ */
+export type MembershipInvoiceCounter = Prisma.MembershipInvoiceCounterModel

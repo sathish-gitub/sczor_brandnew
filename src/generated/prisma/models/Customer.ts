@@ -226,6 +226,7 @@ export type CustomerWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   loyaltyCard?: Prisma.XOR<Prisma.LoyaltyCardNullableScalarRelationFilter, Prisma.LoyaltyCardWhereInput> | null
+  memberships?: Prisma.MembershipListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -243,6 +244,7 @@ export type CustomerOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   loyaltyCard?: Prisma.LoyaltyCardOrderByWithRelationInput
+  memberships?: Prisma.MembershipOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -264,6 +266,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   loyaltyCard?: Prisma.XOR<Prisma.LoyaltyCardNullableScalarRelationFilter, Prisma.LoyaltyCardWhereInput> | null
+  memberships?: Prisma.MembershipListRelationFilter
 }, "id" | "mobile_tenantId">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -312,6 +315,7 @@ export type CustomerCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -328,6 +332,7 @@ export type CustomerUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -344,6 +349,7 @@ export type CustomerUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -360,6 +366,7 @@ export type CustomerUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -547,6 +554,20 @@ export type CustomerUpdateOneRequiredWithoutLoyaltyCardNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutLoyaltyCardInput, Prisma.CustomerUpdateWithoutLoyaltyCardInput>, Prisma.CustomerUncheckedUpdateWithoutLoyaltyCardInput>
 }
 
+export type CustomerCreateNestedOneWithoutMembershipsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutMembershipsInput, Prisma.CustomerUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutMembershipsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutMembershipsInput, Prisma.CustomerUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutMembershipsInput
+  upsert?: Prisma.CustomerUpsertWithoutMembershipsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutMembershipsInput, Prisma.CustomerUpdateWithoutMembershipsInput>, Prisma.CustomerUncheckedUpdateWithoutMembershipsInput>
+}
+
 export type CustomerCreateWithoutTenantInput = {
   id?: string
   name: string
@@ -560,6 +581,7 @@ export type CustomerCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutTenantInput = {
@@ -575,6 +597,7 @@ export type CustomerUncheckedCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutTenantInput = {
@@ -632,6 +655,7 @@ export type CustomerCreateWithoutAppointmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutAppointmentsInput = {
@@ -647,6 +671,7 @@ export type CustomerUncheckedCreateWithoutAppointmentsInput = {
   updatedAt?: Date | string
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutAppointmentsInput = {
@@ -678,6 +703,7 @@ export type CustomerUpdateWithoutAppointmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
@@ -693,6 +719,7 @@ export type CustomerUncheckedUpdateWithoutAppointmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutInvoicesInput = {
@@ -708,6 +735,7 @@ export type CustomerCreateWithoutInvoicesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutInvoicesInput = {
@@ -723,6 +751,7 @@ export type CustomerUncheckedCreateWithoutInvoicesInput = {
   updatedAt?: Date | string
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedCreateNestedOneWithoutCustomerInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutInvoicesInput = {
@@ -754,6 +783,7 @@ export type CustomerUpdateWithoutInvoicesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutInvoicesInput = {
@@ -769,6 +799,7 @@ export type CustomerUncheckedUpdateWithoutInvoicesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutLoyaltyCardInput = {
@@ -784,6 +815,7 @@ export type CustomerCreateWithoutLoyaltyCardInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutLoyaltyCardInput = {
@@ -799,6 +831,7 @@ export type CustomerUncheckedCreateWithoutLoyaltyCardInput = {
   updatedAt?: Date | string
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutLoyaltyCardInput = {
@@ -830,6 +863,7 @@ export type CustomerUpdateWithoutLoyaltyCardInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutLoyaltyCardInput = {
@@ -845,6 +879,87 @@ export type CustomerUncheckedUpdateWithoutLoyaltyCardInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutMembershipsInput = {
+  id?: string
+  name: string
+  mobile: string
+  email?: string | null
+  gender?: $Enums.Gender | null
+  dateOfBirth?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
+  loyaltyCard?: Prisma.LoyaltyCardCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutMembershipsInput = {
+  id?: string
+  name: string
+  mobile: string
+  email?: string | null
+  gender?: $Enums.Gender | null
+  dateOfBirth?: Date | string | null
+  notes?: string | null
+  tenantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  loyaltyCard?: Prisma.LoyaltyCardUncheckedCreateNestedOneWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutMembershipsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutMembershipsInput, Prisma.CustomerUncheckedCreateWithoutMembershipsInput>
+}
+
+export type CustomerUpsertWithoutMembershipsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutMembershipsInput, Prisma.CustomerUncheckedUpdateWithoutMembershipsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutMembershipsInput, Prisma.CustomerUncheckedCreateWithoutMembershipsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutMembershipsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutMembershipsInput, Prisma.CustomerUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type CustomerUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
+  loyaltyCard?: Prisma.LoyaltyCardUpdateOneWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableEnumGenderFieldUpdateOperationsInput | $Enums.Gender | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  loyaltyCard?: Prisma.LoyaltyCardUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyTenantInput = {
@@ -872,6 +987,7 @@ export type CustomerUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutTenantInput = {
@@ -887,6 +1003,7 @@ export type CustomerUncheckedUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCustomerNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
   loyaltyCard?: Prisma.LoyaltyCardUncheckedUpdateOneWithoutCustomerNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutTenantInput = {
@@ -909,11 +1026,13 @@ export type CustomerUncheckedUpdateManyWithoutTenantInput = {
 export type CustomerCountOutputType = {
   appointments: number
   invoices: number
+  memberships: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | CustomerCountOutputTypeCountAppointmentsArgs
   invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
+  memberships?: boolean | CustomerCountOutputTypeCountMembershipsArgs
 }
 
 /**
@@ -940,6 +1059,13 @@ export type CustomerCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.InvoiceWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -956,6 +1082,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   appointments?: boolean | Prisma.Customer$appointmentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   loyaltyCard?: boolean | Prisma.Customer$loyaltyCardArgs<ExtArgs>
+  memberships?: boolean | Prisma.Customer$membershipsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1006,6 +1133,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   appointments?: boolean | Prisma.Customer$appointmentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   loyaltyCard?: boolean | Prisma.Customer$loyaltyCardArgs<ExtArgs>
+  memberships?: boolean | Prisma.Customer$membershipsArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1022,6 +1150,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     loyaltyCard: Prisma.$LoyaltyCardPayload<ExtArgs> | null
+    memberships: Prisma.$MembershipPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1432,6 +1561,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   appointments<T extends Prisma.Customer$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Customer$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   loyaltyCard<T extends Prisma.Customer$loyaltyCardArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$loyaltyCardArgs<ExtArgs>>): Prisma.Prisma__LoyaltyCardClient<runtime.Types.Result.GetResult<Prisma.$LoyaltyCardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  memberships<T extends Prisma.Customer$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1936,6 +2066,30 @@ export type Customer$loyaltyCardArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.LoyaltyCardInclude<ExtArgs> | null
   where?: Prisma.LoyaltyCardWhereInput
+}
+
+/**
+ * Customer.memberships
+ */
+export type Customer$membershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
+  orderBy?: Prisma.MembershipOrderByWithRelationInput | Prisma.MembershipOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[]
 }
 
 /**

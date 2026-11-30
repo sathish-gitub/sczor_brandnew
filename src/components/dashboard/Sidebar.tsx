@@ -11,17 +11,22 @@ import {
   Clock,
   CreditCard,
   FileText,
+  IdCard,
   LayoutDashboard,
   LogOut,
   Package,
   Scissors,
   Settings,
+  ShoppingCart,
   Star,
   UserCog,
   Users,
   Wallet,
+  WalletCards,
   X,
 } from "lucide-react";
+
+import { useAccess } from "@/contexts/AccessContext";
 
 type SidebarProps = {
   tenantName: string;
@@ -129,6 +134,43 @@ const sections: SidebarSection[] = [
   },
 ];
 
+const membershipsSection: SidebarSection = {
+  heading: "MEMBERSHIPS",
+  items: [
+    {
+      href: "/memberships",
+      label: "Memberships",
+      icon: IdCard,
+    },
+    {
+      href: "/memberships/sell",
+      label: "Sell Membership",
+      icon: ShoppingCart,
+    },
+    {
+      href: "/memberships/plans",
+      label: "Plans",
+      icon: WalletCards,
+    },
+  ],
+};
+
+const membershipsSectionReadOnly: SidebarSection = {
+  heading: "MEMBERSHIPS",
+  items: [
+    {
+      href: "/memberships",
+      label: "Memberships",
+      icon: IdCard,
+    },
+    {
+      href: "/memberships/plans",
+      label: "Plans",
+      icon: WalletCards,
+    },
+  ],
+};
+
 function toInitials(name: string) {
   return name
     .split(" ")
@@ -168,6 +210,11 @@ function getMatchingItems(pathname: string, sections: SidebarSection[]): Array<{
 
 export function Sidebar({ tenantName, user, mobileOpen, onCloseMobile }: SidebarProps) {
   const pathname = usePathname();
+  const { membershipsEnabled } = useAccess();
+
+  const visibleSections = membershipsEnabled
+    ? [...sections, user.role === "OWNER" ? membershipsSection : membershipsSectionReadOnly]
+    : sections;
 
   return (
     <>
@@ -215,10 +262,10 @@ export function Sidebar({ tenantName, user, mobileOpen, onCloseMobile }: Sidebar
 
       <div className="sidebar-nav flex-1 overflow-y-auto px-3 py-4">
         {(() => {
-          const activeMatches = getMatchingItems(pathname, sections);
+          const activeMatches = getMatchingItems(pathname, visibleSections);
           const activeHref = activeMatches[0]?.href;
 
-          return sections.map((section, sectionIndex) => (
+          return visibleSections.map((section, sectionIndex) => (
             <div key={section.heading ?? `section-${sectionIndex}`} className="mb-5 border-b border-white/10 pb-5 last:border-b-0 last:pb-0">
               {section.heading ? (
                 <p className="mb-2 px-3 text-[11px] font-semibold tracking-[0.18em] text-white/40">{section.heading}</p>

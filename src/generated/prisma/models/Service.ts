@@ -264,6 +264,7 @@ export type ServiceWhereInput = {
   appointments?: Prisma.AppointmentListRelationFilter
   appointmentServices?: Prisma.AppointmentServiceListRelationFilter
   invoiceItems?: Prisma.InvoiceItemListRelationFilter
+  membershipPlanItems?: Prisma.MembershipPlanItemListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
@@ -281,6 +282,7 @@ export type ServiceOrderByWithRelationInput = {
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
   appointmentServices?: Prisma.AppointmentServiceOrderByRelationAggregateInput
   invoiceItems?: Prisma.InvoiceItemOrderByRelationAggregateInput
+  membershipPlanItems?: Prisma.MembershipPlanItemOrderByRelationAggregateInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +303,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   appointments?: Prisma.AppointmentListRelationFilter
   appointmentServices?: Prisma.AppointmentServiceListRelationFilter
   invoiceItems?: Prisma.InvoiceItemListRelationFilter
+  membershipPlanItems?: Prisma.MembershipPlanItemListRelationFilter
 }, "id">
 
 export type ServiceOrderByWithAggregationInput = {
@@ -351,6 +354,7 @@ export type ServiceCreateInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateInput = {
@@ -367,6 +371,7 @@ export type ServiceUncheckedCreateInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUpdateInput = {
@@ -383,6 +388,7 @@ export type ServiceUpdateInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
@@ -399,6 +405,7 @@ export type ServiceUncheckedUpdateInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyInput = {
@@ -614,6 +621,22 @@ export type ServiceUpdateOneWithoutInvoiceItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutInvoiceItemsInput, Prisma.ServiceUpdateWithoutInvoiceItemsInput>, Prisma.ServiceUncheckedUpdateWithoutInvoiceItemsInput>
 }
 
+export type ServiceCreateNestedOneWithoutMembershipPlanItemsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedCreateWithoutMembershipPlanItemsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutMembershipPlanItemsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneWithoutMembershipPlanItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedCreateWithoutMembershipPlanItemsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutMembershipPlanItemsInput
+  upsert?: Prisma.ServiceUpsertWithoutMembershipPlanItemsInput
+  disconnect?: Prisma.ServiceWhereInput | boolean
+  delete?: Prisma.ServiceWhereInput | boolean
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutMembershipPlanItemsInput, Prisma.ServiceUpdateWithoutMembershipPlanItemsInput>, Prisma.ServiceUncheckedUpdateWithoutMembershipPlanItemsInput>
+}
+
 export type ServiceCreateWithoutTenantInput = {
   id?: string
   name: string
@@ -627,6 +650,7 @@ export type ServiceCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutTenantInput = {
@@ -642,6 +666,7 @@ export type ServiceUncheckedCreateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutTenantInput = {
@@ -699,6 +724,7 @@ export type ServiceCreateWithoutAppointmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutServicesInput
   appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutAppointmentsInput = {
@@ -714,6 +740,7 @@ export type ServiceUncheckedCreateWithoutAppointmentsInput = {
   updatedAt?: Date | string
   appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutAppointmentsInput = {
@@ -745,6 +772,7 @@ export type ServiceUpdateWithoutAppointmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutServicesNestedInput
   appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutAppointmentsInput = {
@@ -760,6 +788,7 @@ export type ServiceUncheckedUpdateWithoutAppointmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateWithoutAppointmentServicesInput = {
@@ -775,6 +804,7 @@ export type ServiceCreateWithoutAppointmentServicesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutAppointmentServicesInput = {
@@ -790,6 +820,7 @@ export type ServiceUncheckedCreateWithoutAppointmentServicesInput = {
   updatedAt?: Date | string
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutAppointmentServicesInput = {
@@ -821,6 +852,7 @@ export type ServiceUpdateWithoutAppointmentServicesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutAppointmentServicesInput = {
@@ -836,6 +868,7 @@ export type ServiceUncheckedUpdateWithoutAppointmentServicesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateWithoutInvoiceItemsInput = {
@@ -851,6 +884,7 @@ export type ServiceCreateWithoutInvoiceItemsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutServicesInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutInvoiceItemsInput = {
@@ -866,6 +900,7 @@ export type ServiceUncheckedCreateWithoutInvoiceItemsInput = {
   updatedAt?: Date | string
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutServiceInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutInvoiceItemsInput = {
@@ -897,6 +932,7 @@ export type ServiceUpdateWithoutInvoiceItemsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutServicesNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -912,6 +948,87 @@ export type ServiceUncheckedUpdateWithoutInvoiceItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutMembershipPlanItemsInput = {
+  id?: string
+  name: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration: number
+  description?: string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutServicesInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutServiceInput
+  appointmentServices?: Prisma.AppointmentServiceCreateNestedManyWithoutServiceInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutMembershipPlanItemsInput = {
+  id?: string
+  name: string
+  category: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration: number
+  description?: string | null
+  status?: $Enums.Status
+  tenantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutServiceInput
+  appointmentServices?: Prisma.AppointmentServiceUncheckedCreateNestedManyWithoutServiceInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutMembershipPlanItemsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedCreateWithoutMembershipPlanItemsInput>
+}
+
+export type ServiceUpsertWithoutMembershipPlanItemsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedUpdateWithoutMembershipPlanItemsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedCreateWithoutMembershipPlanItemsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutMembershipPlanItemsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutMembershipPlanItemsInput, Prisma.ServiceUncheckedUpdateWithoutMembershipPlanItemsInput>
+}
+
+export type ServiceUpdateWithoutMembershipPlanItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutServicesNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutServiceNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutMembershipPlanItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  duration?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
+  appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutServiceNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyTenantInput = {
@@ -939,6 +1056,7 @@ export type ServiceUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutTenantInput = {
@@ -954,6 +1072,7 @@ export type ServiceUncheckedUpdateWithoutTenantInput = {
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutServiceNestedInput
   appointmentServices?: Prisma.AppointmentServiceUncheckedUpdateManyWithoutServiceNestedInput
   invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutServiceNestedInput
+  membershipPlanItems?: Prisma.MembershipPlanItemUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateManyWithoutTenantInput = {
@@ -977,12 +1096,14 @@ export type ServiceCountOutputType = {
   appointments: number
   appointmentServices: number
   invoiceItems: number
+  membershipPlanItems: number
 }
 
 export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointments?: boolean | ServiceCountOutputTypeCountAppointmentsArgs
   appointmentServices?: boolean | ServiceCountOutputTypeCountAppointmentServicesArgs
   invoiceItems?: boolean | ServiceCountOutputTypeCountInvoiceItemsArgs
+  membershipPlanItems?: boolean | ServiceCountOutputTypeCountMembershipPlanItemsArgs
 }
 
 /**
@@ -1016,6 +1137,13 @@ export type ServiceCountOutputTypeCountInvoiceItemsArgs<ExtArgs extends runtime.
   where?: Prisma.InvoiceItemWhereInput
 }
 
+/**
+ * ServiceCountOutputType without action
+ */
+export type ServiceCountOutputTypeCountMembershipPlanItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipPlanItemWhereInput
+}
+
 
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1032,6 +1160,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
   appointmentServices?: boolean | Prisma.Service$appointmentServicesArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.Service$invoiceItemsArgs<ExtArgs>
+  membershipPlanItems?: boolean | Prisma.Service$membershipPlanItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
@@ -1082,6 +1211,7 @@ export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   appointments?: boolean | Prisma.Service$appointmentsArgs<ExtArgs>
   appointmentServices?: boolean | Prisma.Service$appointmentServicesArgs<ExtArgs>
   invoiceItems?: boolean | Prisma.Service$invoiceItemsArgs<ExtArgs>
+  membershipPlanItems?: boolean | Prisma.Service$membershipPlanItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1098,6 +1228,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
     appointmentServices: Prisma.$AppointmentServicePayload<ExtArgs>[]
     invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
+    membershipPlanItems: Prisma.$MembershipPlanItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1508,6 +1639,7 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
   appointments<T extends Prisma.Service$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointmentServices<T extends Prisma.Service$appointmentServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$appointmentServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceItems<T extends Prisma.Service$invoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  membershipPlanItems<T extends Prisma.Service$membershipPlanItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$membershipPlanItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPlanItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2017,6 +2149,30 @@ export type Service$invoiceItemsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceItemScalarFieldEnum | Prisma.InvoiceItemScalarFieldEnum[]
+}
+
+/**
+ * Service.membershipPlanItems
+ */
+export type Service$membershipPlanItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipPlanItem
+   */
+  select?: Prisma.MembershipPlanItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipPlanItem
+   */
+  omit?: Prisma.MembershipPlanItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipPlanItemInclude<ExtArgs> | null
+  where?: Prisma.MembershipPlanItemWhereInput
+  orderBy?: Prisma.MembershipPlanItemOrderByWithRelationInput | Prisma.MembershipPlanItemOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipPlanItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipPlanItemScalarFieldEnum | Prisma.MembershipPlanItemScalarFieldEnum[]
 }
 
 /**

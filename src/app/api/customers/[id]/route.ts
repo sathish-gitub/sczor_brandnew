@@ -242,6 +242,22 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
       );
     }
 
+    const membershipCount = await prisma.membership.count({
+      where: {
+        tenantId,
+        customerId: id,
+      },
+    });
+
+    if (membershipCount > 0) {
+      return NextResponse.json(
+        {
+          error: "This customer has a membership and cannot be deleted.",
+        },
+        { status: 409 },
+      );
+    }
+
     const deleted = await prisma.customer.deleteMany({
       where: {
         tenantId,

@@ -9,6 +9,7 @@ const navItems = [
   { href: "/settings/tax-billing", label: "Tax & Billing" },
   { href: "/settings/payroll", label: "Payroll" },
   { href: "/settings/loyalty", label: "Loyalty Settings" },
+  { href: "/settings/memberships", label: "Memberships" },
   { href: "/settings/account", label: "Account & Security" },
   { href: "/settings/subscription", label: "Subscription" },
 ];

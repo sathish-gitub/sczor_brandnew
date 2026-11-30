@@ -19,6 +19,7 @@ export type SalonDetails = {
 type AccessContextValue = SalonDetails & {
   accessLevel: AccessLevel;
   userName: string;
+  membershipsEnabled: boolean;
 };
 
 const DEFAULT_SALON_DETAILS: SalonDetails = {
@@ -36,6 +37,7 @@ const DEFAULT_SALON_DETAILS: SalonDetails = {
 const AccessContext = createContext<AccessContextValue>({
   accessLevel: "FULL",
   userName: "",
+  membershipsEnabled: false,
   ...DEFAULT_SALON_DETAILS,
 });
 
@@ -51,6 +53,7 @@ export function AccessProvider({
   tenantEmail = null,
   tenantGstNumber = null,
   userName = "",
+  membershipsEnabled = false,
   children,
 }: {
   accessLevel: AccessLevel;
@@ -64,6 +67,7 @@ export function AccessProvider({
   tenantEmail?: string | null;
   tenantGstNumber?: string | null;
   userName?: string;
+  membershipsEnabled?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -80,6 +84,7 @@ export function AccessProvider({
         tenantEmail,
         tenantGstNumber,
         userName,
+        membershipsEnabled,
       }}
     >
       {children}

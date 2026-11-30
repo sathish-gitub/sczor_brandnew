@@ -69,3 +69,31 @@ export function buildPostBillingMessage(input: PostBillingInput): string {
     `Sincerely,\n${input.salonName}`
   );
 }
+
+export type MembershipActivationMessageInput = {
+  salonName: string;
+  planName: string;
+  membershipCode: string;
+  /** The new/renewed term's start date (IST calendar date). */
+  activationDate: Date | string;
+  /** The new/renewed term's expiry date, or `null` for a lifetime (ONE_TIME) term. */
+  expiryDate: Date | string | null;
+};
+
+/** Plain-text, no-emoji message sent after a membership is sold or renewed. */
+export function buildMembershipActivationMessage(input: MembershipActivationMessageInput): string {
+  const activationLabel = formatISTDateDDMMYYYY(input.activationDate);
+  const expiryLabel = input.expiryDate ? formatISTDateDDMMYYYY(input.expiryDate) : "Lifetime";
+
+  return (
+    `Thank you for subscribing to ${input.salonName} Membership Plan!\n\n` +
+    `Your membership has been successfully activated.\n\n` +
+    `Membership Details:\n` +
+    `Plan: ${input.planName}\n` +
+    `Membership ID: ${input.membershipCode}\n` +
+    `Activation Date: ${activationLabel}\n` +
+    `Expiry Date: ${expiryLabel}\n` +
+    `Membership Status: Active\n\n` +
+    `Thank you for choosing us. We look forward to serving you!`
+  );
+}

@@ -280,6 +280,9 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   stockMovements?: Prisma.StockMovementListRelationFilter
+  memberships?: Prisma.MembershipListRelationFilter
+  membershipTerms?: Prisma.MembershipTermListRelationFilter
+  membershipStatusLogs?: Prisma.MembershipStatusLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -302,6 +305,9 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  memberships?: Prisma.MembershipOrderByRelationAggregateInput
+  membershipTerms?: Prisma.MembershipTermOrderByRelationAggregateInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -328,6 +334,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   stockMovements?: Prisma.StockMovementListRelationFilter
+  memberships?: Prisma.MembershipListRelationFilter
+  membershipTerms?: Prisma.MembershipTermListRelationFilter
+  membershipStatusLogs?: Prisma.MembershipStatusLogListRelationFilter
 }, "id" | "googleId" | "email_tenantId">
 
 export type UserOrderByWithAggregationInput = {
@@ -395,6 +404,9 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogCreateNestedManyWithoutChangedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -416,6 +428,9 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedCreateNestedManyWithoutChangedByInput
 }
 
 export type UserUpdateInput = {
@@ -437,6 +452,9 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUpdateManyWithoutChangedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -458,6 +476,9 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedUpdateManyWithoutChangedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -661,6 +682,54 @@ export type UserUpdateOneWithoutStockMovementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.UserUpdateWithoutStockMovementsInput>, Prisma.UserUncheckedUpdateWithoutStockMovementsInput>
 }
 
+export type UserCreateNestedOneWithoutMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutMembershipsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutMembershipTermsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipTermsInput, Prisma.UserUncheckedCreateWithoutMembershipTermsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipTermsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMembershipTermsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipTermsInput, Prisma.UserUncheckedCreateWithoutMembershipTermsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipTermsInput
+  upsert?: Prisma.UserUpsertWithoutMembershipTermsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipTermsInput, Prisma.UserUpdateWithoutMembershipTermsInput>, Prisma.UserUncheckedUpdateWithoutMembershipTermsInput>
+}
+
+export type UserCreateNestedOneWithoutMembershipStatusLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedCreateWithoutMembershipStatusLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipStatusLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMembershipStatusLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedCreateWithoutMembershipStatusLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMembershipStatusLogsInput
+  upsert?: Prisma.UserUpsertWithoutMembershipStatusLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipStatusLogsInput, Prisma.UserUpdateWithoutMembershipStatusLogsInput>, Prisma.UserUncheckedUpdateWithoutMembershipStatusLogsInput>
+}
+
 export type UserCreateWithoutTenantInput = {
   id?: string
   name: string
@@ -679,6 +748,9 @@ export type UserCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogCreateNestedManyWithoutChangedByInput
 }
 
 export type UserUncheckedCreateWithoutTenantInput = {
@@ -699,6 +771,9 @@ export type UserUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedCreateNestedManyWithoutChangedByInput
 }
 
 export type UserCreateOrConnectWithoutTenantInput = {
@@ -768,6 +843,9 @@ export type UserCreateWithoutStockMovementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogCreateNestedManyWithoutChangedByInput
 }
 
 export type UserUncheckedCreateWithoutStockMovementsInput = {
@@ -788,6 +866,9 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   tenantId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedCreateNestedManyWithoutChangedByInput
 }
 
 export type UserCreateOrConnectWithoutStockMovementsInput = {
@@ -824,6 +905,9 @@ export type UserUpdateWithoutStockMovementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUpdateManyWithoutChangedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockMovementsInput = {
@@ -844,6 +928,333 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserCreateWithoutMembershipsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogCreateNestedManyWithoutChangedByInput
+}
+
+export type UserUncheckedCreateWithoutMembershipsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  tenantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedCreateNestedManyWithoutChangedByInput
+}
+
+export type UserCreateOrConnectWithoutMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+}
+
+export type UserUpsertWithoutMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMembershipsInput, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipsInput, Prisma.UserUncheckedCreateWithoutMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMembershipsInput, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
+}
+
+export type UserUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserCreateWithoutMembershipTermsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogCreateNestedManyWithoutChangedByInput
+}
+
+export type UserUncheckedCreateWithoutMembershipTermsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  tenantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedCreateNestedManyWithoutChangedByInput
+}
+
+export type UserCreateOrConnectWithoutMembershipTermsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipTermsInput, Prisma.UserUncheckedCreateWithoutMembershipTermsInput>
+}
+
+export type UserUpsertWithoutMembershipTermsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMembershipTermsInput, Prisma.UserUncheckedUpdateWithoutMembershipTermsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipTermsInput, Prisma.UserUncheckedCreateWithoutMembershipTermsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMembershipTermsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMembershipTermsInput, Prisma.UserUncheckedUpdateWithoutMembershipTermsInput>
+}
+
+export type UserUpdateWithoutMembershipTermsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMembershipTermsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedUpdateManyWithoutChangedByNestedInput
+}
+
+export type UserCreateWithoutMembershipStatusLogsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutMembershipStatusLogsInput = {
+  id?: string
+  name: string
+  email: string
+  mobile: string
+  photo?: string | null
+  password?: string | null
+  googleId?: string | null
+  role?: $Enums.Role
+  isActive?: boolean
+  emailVerified?: boolean
+  emailOtp?: string | null
+  emailOtpExpiry?: Date | string | null
+  resetOtp?: string | null
+  resetOtpExpiry?: Date | string | null
+  tenantId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutCreatedByInput
+  membershipTerms?: Prisma.MembershipTermUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutMembershipStatusLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedCreateWithoutMembershipStatusLogsInput>
+}
+
+export type UserUpsertWithoutMembershipStatusLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedUpdateWithoutMembershipStatusLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedCreateWithoutMembershipStatusLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMembershipStatusLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMembershipStatusLogsInput, Prisma.UserUncheckedUpdateWithoutMembershipStatusLogsInput>
+}
+
+export type UserUpdateWithoutMembershipStatusLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMembershipStatusLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  mobile?: Prisma.StringFieldUpdateOperationsInput | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  emailOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resetOtp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resetOtpExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyTenantInput = {
@@ -883,6 +1294,9 @@ export type UserUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUpdateManyWithoutChangedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTenantInput = {
@@ -903,6 +1317,9 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipTerms?: Prisma.MembershipTermUncheckedUpdateManyWithoutCreatedByNestedInput
+  membershipStatusLogs?: Prisma.MembershipStatusLogUncheckedUpdateManyWithoutChangedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutTenantInput = {
@@ -931,10 +1348,16 @@ export type UserUncheckedUpdateManyWithoutTenantInput = {
 
 export type UserCountOutputType = {
   stockMovements: number
+  memberships: number
+  membershipTerms: number
+  membershipStatusLogs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockMovements?: boolean | UserCountOutputTypeCountStockMovementsArgs
+  memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
+  membershipTerms?: boolean | UserCountOutputTypeCountMembershipTermsArgs
+  membershipStatusLogs?: boolean | UserCountOutputTypeCountMembershipStatusLogsArgs
 }
 
 /**
@@ -952,6 +1375,27 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMembershipTermsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipTermWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMembershipStatusLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MembershipStatusLogWhereInput
 }
 
 
@@ -975,6 +1419,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
+  memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  membershipTerms?: boolean | Prisma.User$membershipTermsArgs<ExtArgs>
+  membershipStatusLogs?: boolean | Prisma.User$membershipStatusLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1044,6 +1491,9 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   stockMovements?: boolean | Prisma.User$stockMovementsArgs<ExtArgs>
+  memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  membershipTerms?: boolean | Prisma.User$membershipTermsArgs<ExtArgs>
+  membershipStatusLogs?: boolean | Prisma.User$membershipStatusLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1058,6 +1508,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    memberships: Prisma.$MembershipPayload<ExtArgs>[]
+    membershipTerms: Prisma.$MembershipTermPayload<ExtArgs>[]
+    membershipStatusLogs: Prisma.$MembershipStatusLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1473,6 +1926,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stockMovements<T extends Prisma.User$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  membershipTerms<T extends Prisma.User$membershipTermsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipTermsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  membershipStatusLogs<T extends Prisma.User$membershipStatusLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipStatusLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipStatusLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1941,6 +2397,78 @@ export type User$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * User.memberships
+ */
+export type User$membershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Membership
+   */
+  select?: Prisma.MembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Membership
+   */
+  omit?: Prisma.MembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipInclude<ExtArgs> | null
+  where?: Prisma.MembershipWhereInput
+  orderBy?: Prisma.MembershipOrderByWithRelationInput | Prisma.MembershipOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[]
+}
+
+/**
+ * User.membershipTerms
+ */
+export type User$membershipTermsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipTerm
+   */
+  select?: Prisma.MembershipTermSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipTerm
+   */
+  omit?: Prisma.MembershipTermOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipTermInclude<ExtArgs> | null
+  where?: Prisma.MembershipTermWhereInput
+  orderBy?: Prisma.MembershipTermOrderByWithRelationInput | Prisma.MembershipTermOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipTermWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipTermScalarFieldEnum | Prisma.MembershipTermScalarFieldEnum[]
+}
+
+/**
+ * User.membershipStatusLogs
+ */
+export type User$membershipStatusLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipStatusLog
+   */
+  select?: Prisma.MembershipStatusLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipStatusLog
+   */
+  omit?: Prisma.MembershipStatusLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipStatusLogInclude<ExtArgs> | null
+  where?: Prisma.MembershipStatusLogWhereInput
+  orderBy?: Prisma.MembershipStatusLogOrderByWithRelationInput | Prisma.MembershipStatusLogOrderByWithRelationInput[]
+  cursor?: Prisma.MembershipStatusLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MembershipStatusLogScalarFieldEnum | Prisma.MembershipStatusLogScalarFieldEnum[]
 }
 
 /**

@@ -114,6 +114,9 @@ export async function GET() {
         defaultPaidLeavesPerMonth: settings?.defaultPaidLeavesPerMonth ?? 1,
         payrollDayMethod: settings?.payrollDayMethod ?? "CALENDAR_DAYS",
       },
+      memberships: {
+        membershipsEnabled: settings?.membershipsEnabled ?? false,
+      },
       account: {
         ownerName: user.name,
         email: user.email,

@@ -123,3 +123,48 @@ export const PayrollDayMethod = {
 } as const
 
 export type PayrollDayMethod = (typeof PayrollDayMethod)[keyof typeof PayrollDayMethod]
+
+
+export const MembershipDiscountMode = {
+  PERCENT_ALL: 'PERCENT_ALL',
+  PER_ITEM: 'PER_ITEM'
+} as const
+
+export type MembershipDiscountMode = (typeof MembershipDiscountMode)[keyof typeof MembershipDiscountMode]
+
+
+export const MembershipDuration = {
+  THREE_MONTHS: 'THREE_MONTHS',
+  SIX_MONTHS: 'SIX_MONTHS',
+  ONE_YEAR: 'ONE_YEAR',
+  TWO_YEARS: 'TWO_YEARS',
+  ONE_TIME: 'ONE_TIME'
+} as const
+
+export type MembershipDuration = (typeof MembershipDuration)[keyof typeof MembershipDuration]
+
+
+export const MembershipItemMode = {
+  PERCENT: 'PERCENT',
+  AMOUNT_OFF: 'AMOUNT_OFF',
+  FIXED_PRICE: 'FIXED_PRICE'
+} as const
+
+export type MembershipItemMode = (typeof MembershipItemMode)[keyof typeof MembershipItemMode]
+
+
+export const MembershipStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type MembershipStatus = (typeof MembershipStatus)[keyof typeof MembershipStatus]
+
+
+export const MembershipPaymentMethod = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  UPI: 'UPI'
+} as const
+
+export type MembershipPaymentMethod = (typeof MembershipPaymentMethod)[keyof typeof MembershipPaymentMethod]

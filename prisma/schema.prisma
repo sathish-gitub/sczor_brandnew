@@ -8,83 +8,93 @@ datasource db {
 }
 
 model Tenant {
-  id                  String               @id @default(cuid())
-  name                String
-  tagline             String?
-  slug                String               @unique
-  logo                String?
-  website             String?
-  address             String?
-  city                String?
-  state               String?
-  pincode             String?
-  phone               String?
-  email               String?
-  gstNumber           String?
-  instagramUrl        String?
-  googleReviewUrl     String?
-  openTime            String               @default("09:00")
-  closeTime           String               @default("21:00")
-  workingDays         String[]             @default(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"])
-  plan                Plan                 @default(FREE)
-  trialEndsAt         DateTime?
-  subscriptionPlan    String               @default("FREE_TRIAL")
-  subscriptionEndsAt  DateTime?
-  isSubscribed        Boolean              @default(false)
-  subscriptionStart   DateTime?
-  subscriptionEnd     DateTime?
-  razorpayCustomerId  String?
-  razorpaySubId       String?
-  isActive            Boolean              @default(true)
-  createdAt           DateTime             @default(now())
-  updatedAt           DateTime             @updatedAt
-  users               User[]
-  customers           Customer[]
-  services            Service[]
-  staff               Staff[]
-  appointments        Appointment[]
-  appointmentServices AppointmentService[]
-  invoices            Invoice[]
-  attendances         Attendance[]
-  holidays            Holiday[]
-  settings            SalonSettings?
-  loyaltyCards        LoyaltyCard[]
-  waitlist            WaitlistInterest[]
-  serviceCategories   ServiceCategory[]
-  payments            Payment[]
-  suppliers           Supplier[]
-  productCategories   ProductCategory[]
-  products            Product[]
-  stockMovements      StockMovement[]
-  purchaseOrders      PurchaseOrder[]
-  salaryHistory       SalaryHistory[]
-  payrolls            Payroll[]
-  staffDesignations   StaffDesignation[]
+  id                       String                    @id @default(cuid())
+  name                     String
+  tagline                  String?
+  slug                     String                    @unique
+  logo                     String?
+  website                  String?
+  address                  String?
+  city                     String?
+  state                    String?
+  pincode                  String?
+  phone                    String?
+  email                    String?
+  gstNumber                String?
+  instagramUrl             String?
+  googleReviewUrl          String?
+  openTime                 String                    @default("09:00")
+  closeTime                String                    @default("21:00")
+  workingDays              String[]                  @default(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"])
+  plan                     Plan                      @default(FREE)
+  trialEndsAt              DateTime?
+  subscriptionPlan         String                    @default("FREE_TRIAL")
+  subscriptionEndsAt       DateTime?
+  isSubscribed             Boolean                   @default(false)
+  subscriptionStart        DateTime?
+  subscriptionEnd          DateTime?
+  razorpayCustomerId       String?
+  razorpaySubId            String?
+  isActive                 Boolean                   @default(true)
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  users                    User[]
+  customers                Customer[]
+  services                 Service[]
+  staff                    Staff[]
+  appointments             Appointment[]
+  appointmentServices      AppointmentService[]
+  invoices                 Invoice[]
+  attendances              Attendance[]
+  holidays                 Holiday[]
+  settings                 SalonSettings?
+  loyaltyCards             LoyaltyCard[]
+  waitlist                 WaitlistInterest[]
+  serviceCategories        ServiceCategory[]
+  payments                 Payment[]
+  suppliers                Supplier[]
+  productCategories        ProductCategory[]
+  products                 Product[]
+  stockMovements           StockMovement[]
+  purchaseOrders           PurchaseOrder[]
+  salaryHistory            SalaryHistory[]
+  payrolls                 Payroll[]
+  staffDesignations        StaffDesignation[]
+  membershipPlans          MembershipPlan[]
+  membershipPlanPrices     MembershipPlanPrice[]
+  membershipPlanItems      MembershipPlanItem[]
+  memberships              Membership[]
+  membershipTerms          MembershipTerm[]
+  membershipStatusLogs     MembershipStatusLog[]
+  membershipInvoiceCounter MembershipInvoiceCounter?
 
   @@index([isActive])
   @@index([plan])
 }
 
 model User {
-  id             String    @id @default(cuid())
-  name           String
-  email          String
-  mobile         String
-  photo          String?
-  password       String? // null for Google-only accounts
-  googleId       String?   @unique
-  role           Role      @default(STAFF)
-  isActive       Boolean   @default(true)
-  emailVerified  Boolean   @default(false)
-  emailOtp       String?
-  emailOtpExpiry DateTime?
-  resetOtp       String?
-  resetOtpExpiry DateTime?
-  tenantId       String
-  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  stockMovements StockMovement[]
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id                   String                @id @default(cuid())
+  name                 String
+  email                String
+  mobile               String
+  photo                String?
+  password             String? // null for Google-only accounts
+  googleId             String?               @unique
+  role                 Role                  @default(STAFF)
+  isActive             Boolean               @default(true)
+  emailVerified        Boolean               @default(false)
+  emailOtp             String?
+  emailOtpExpiry       DateTime?
+  resetOtp             String?
+  resetOtpExpiry       DateTime?
+  tenantId             String
+  tenant               Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  stockMovements       StockMovement[]
+  memberships          Membership[]
+  membershipTerms      MembershipTerm[]
+  membershipStatusLogs MembershipStatusLog[]
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
 
   @@unique([email, tenantId])
   @@index([tenantId])
@@ -104,6 +114,7 @@ model Customer {
   appointments Appointment[]
   invoices     Invoice[]
   loyaltyCard  LoyaltyCard?
+  memberships  Membership[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
@@ -125,6 +136,7 @@ model Service {
   appointments        Appointment[]
   appointmentServices AppointmentService[]
   invoiceItems        InvoiceItem[]
+  membershipPlanItems MembershipPlanItem[]
   createdAt           DateTime             @default(now())
   updatedAt           DateTime             @updatedAt
 
@@ -485,6 +497,7 @@ model SalonSettings {
   smsEnabled                Boolean          @default(false)
   whatsappEnabled           Boolean          @default(false)
   emailEnabled              Boolean          @default(false)
+  membershipsEnabled        Boolean          @default(false)
 }
 
 model Holiday {
@@ -584,50 +597,51 @@ model ProductCategory {
 }
 
 model Product {
-  id                 String              @id @default(cuid())
-  name               String
-  sku                String?
-  categoryId         String?
-  category           ProductCategory?    @relation(fields: [categoryId], references: [id])
-  brand              String?
-  unit               String              @default("pcs")
-  packSize           Decimal?            @db.Decimal(10, 2)
-  costPrice          Decimal             @db.Decimal(10, 2)
-  sellingPrice       Decimal?            @db.Decimal(10, 2)
-  currentStock       Decimal             @default(0) @db.Decimal(10, 2)
-  reorderLevel       Decimal             @default(0) @db.Decimal(10, 2)
-  isRetailItem       Boolean             @default(true)
-  status             Status              @default(ACTIVE)
-  supplierId         String?
-  supplier           Supplier?           @relation(fields: [supplierId], references: [id])
-  tenantId           String
-  tenant             Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  stockMovements     StockMovement[]
-  invoiceItems       InvoiceItem[]
-  purchaseOrderItems PurchaseOrderItem[]
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  id                  String               @id @default(cuid())
+  name                String
+  sku                 String?
+  categoryId          String?
+  category            ProductCategory?     @relation(fields: [categoryId], references: [id])
+  brand               String?
+  unit                String               @default("pcs")
+  packSize            Decimal?             @db.Decimal(10, 2)
+  costPrice           Decimal              @db.Decimal(10, 2)
+  sellingPrice        Decimal?             @db.Decimal(10, 2)
+  currentStock        Decimal              @default(0) @db.Decimal(10, 2)
+  reorderLevel        Decimal              @default(0) @db.Decimal(10, 2)
+  isRetailItem        Boolean              @default(true)
+  status              Status               @default(ACTIVE)
+  supplierId          String?
+  supplier            Supplier?            @relation(fields: [supplierId], references: [id])
+  tenantId            String
+  tenant              Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  stockMovements      StockMovement[]
+  invoiceItems        InvoiceItem[]
+  purchaseOrderItems  PurchaseOrderItem[]
+  membershipPlanItems MembershipPlanItem[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
 
   @@index([tenantId])
   @@index([categoryId])
 }
 
 model StockMovement {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   productId   String
-  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
   type        String
-  quantity    Decimal  @db.Decimal(10, 2)
+  quantity    Decimal   @db.Decimal(10, 2)
   reason      String?
   reference   String?
   notes       String?
   occurredOn  DateTime?
   periodStart DateTime?
   createdById String?
-  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdBy   User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
   tenantId    String
-  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  createdAt   DateTime @default(now())
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
 
   @@index([tenantId])
   @@index([productId])
@@ -672,6 +686,149 @@ model RateLimitAttempt {
   createdAt  DateTime @default(now())
 
   @@index([identifier, action, createdAt])
+}
+
+model MembershipPlan {
+  id                 String                 @id @default(cuid())
+  tenantId           String
+  tenant             Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name               String
+  description        String?
+  isActive           Boolean                @default(true)
+  discountMode       MembershipDiscountMode
+  percentOff         Decimal?               @db.Decimal(5, 2)
+  appliesToServices  Boolean
+  appliesToProducts  Boolean
+  allServices        Boolean
+  allProducts        Boolean
+  minPurchaseEnabled Boolean                @default(false)
+  minPurchaseAmount  Decimal?               @db.Decimal(10, 2)
+  cardTheme          String
+  sortOrder          Int
+  prices             MembershipPlanPrice[]
+  items              MembershipPlanItem[]
+  terms              MembershipTerm[]
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model MembershipPlanPrice {
+  id        String             @id @default(cuid())
+  planId    String
+  plan      MembershipPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  tenantId  String
+  tenant    Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  duration  MembershipDuration
+  price     Decimal            @db.Decimal(10, 2)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@unique([planId, duration])
+  @@index([tenantId])
+  @@index([planId])
+}
+
+model MembershipPlanItem {
+  id        String             @id @default(cuid())
+  planId    String
+  plan      MembershipPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  tenantId  String
+  tenant    Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  serviceId String?
+  service   Service?           @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product?           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  itemMode  MembershipItemMode
+  value     Decimal            @db.Decimal(10, 2)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([tenantId])
+  @@index([planId])
+  @@index([serviceId])
+  @@index([productId])
+}
+
+model Membership {
+  id             String                @id @default(cuid())
+  tenantId       String
+  tenant         Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customerId     String
+  customer       Customer              @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  mobile         String
+  membershipCode String
+  status         MembershipStatus      @default(ACTIVE)
+  createdById    String?
+  createdBy      User?                 @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  terms          MembershipTerm[]
+  statusLogs     MembershipStatusLog[]
+
+  @@unique([tenantId, membershipCode])
+  @@index([tenantId])
+  @@index([customerId])
+  @@index([mobile])
+}
+
+model MembershipTerm {
+  id            String                  @id @default(cuid())
+  tenantId      String
+  tenant        Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  membershipId  String
+  membership    Membership              @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  planId        String
+  plan          MembershipPlan          @relation(fields: [planId], references: [id], onDelete: Restrict)
+  planName      String
+  duration      MembershipDuration
+  startDate     DateTime
+  expiryDate    DateTime?
+  basePrice     Decimal                 @db.Decimal(10, 2)
+  gstRate       Decimal                 @db.Decimal(5, 2)
+  cgstAmount    Decimal                 @db.Decimal(10, 2)
+  sgstAmount    Decimal                 @db.Decimal(10, 2)
+  totalAmount   Decimal                 @db.Decimal(10, 2)
+  paymentMethod MembershipPaymentMethod
+  invoiceNumber String
+  termNumber    Int
+  isRenewal     Boolean
+  planSnapshot  Json
+  createdById   String?
+  createdBy     User?                   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt     DateTime                @default(now())
+
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId])
+  @@index([membershipId])
+  @@index([invoiceNumber])
+}
+
+model MembershipStatusLog {
+  id           String           @id @default(cuid())
+  tenantId     String
+  tenant       Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  membershipId String
+  membership   Membership       @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  fromStatus   MembershipStatus
+  toStatus     MembershipStatus
+  reason       String?
+  changedById  String?
+  changedBy    User?            @relation(fields: [changedById], references: [id], onDelete: SetNull)
+  changedAt    DateTime         @default(now())
+
+  @@index([tenantId])
+  @@index([membershipId])
+}
+
+model MembershipInvoiceCounter {
+  id         String   @id @default(cuid())
+  tenantId   String   @unique
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  lastNumber Int      @default(0)
+  updatedAt  DateTime @updatedAt
 }
 
 enum Plan {
@@ -752,4 +909,34 @@ enum PayrollDayMethod {
   CALENDAR_DAYS // monthly salary / actual days in the calendar month
   FIXED_30 // monthly salary / 30, regardless of the month's actual length
   WORKING_DAYS // monthly salary / (days in month - Week Off days), never less than 1
+}
+
+enum MembershipDiscountMode {
+  PERCENT_ALL
+  PER_ITEM
+}
+
+enum MembershipDuration {
+  THREE_MONTHS
+  SIX_MONTHS
+  ONE_YEAR
+  TWO_YEARS
+  ONE_TIME
+}
+
+enum MembershipItemMode {
+  PERCENT
+  AMOUNT_OFF
+  FIXED_PRICE
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum MembershipPaymentMethod {
+  CASH
+  CARD
+  UPI
 }

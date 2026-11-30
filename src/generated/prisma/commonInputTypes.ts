@@ -460,6 +460,142 @@ export type EnumAttendanceStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumAttendanceStatusFilter<$PrismaModel>
 }
 
+export type EnumMembershipDiscountModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDiscountMode | Prisma.EnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel> | $Enums.MembershipDiscountMode
+}
+
+export type EnumMembershipDiscountModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDiscountMode | Prisma.EnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDiscountModeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipDiscountMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel>
+}
+
+export type EnumMembershipDurationFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDuration | Prisma.EnumMembershipDurationFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel> | $Enums.MembershipDuration
+}
+
+export type EnumMembershipDurationWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDuration | Prisma.EnumMembershipDurationFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDurationWithAggregatesFilter<$PrismaModel> | $Enums.MembershipDuration
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel>
+}
+
+export type EnumMembershipItemModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipItemMode | Prisma.EnumMembershipItemModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel> | $Enums.MembershipItemMode
+}
+
+export type EnumMembershipItemModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipItemMode | Prisma.EnumMembershipItemModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipItemModeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipItemMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel>
+}
+
+export type EnumMembershipStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipStatus | Prisma.EnumMembershipStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel> | $Enums.MembershipStatus
+}
+
+export type EnumMembershipStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipStatus | Prisma.EnumMembershipStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipStatusWithAggregatesFilter<$PrismaModel> | $Enums.MembershipStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel>
+}
+
+export type EnumMembershipPaymentMethodFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipPaymentMethod | Prisma.EnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel> | $Enums.MembershipPaymentMethod
+}
+
+export type JsonFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type EnumMembershipPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipPaymentMethod | Prisma.EnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.MembershipPaymentMethod
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel>
+}
+
+export type JsonWithAggregatesFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+    Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedJsonFilter<$PrismaModel>
+  _max?: Prisma.NestedJsonFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -917,6 +1053,115 @@ export type NestedEnumAttendanceStatusWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAttendanceStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAttendanceStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumMembershipDiscountModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDiscountMode | Prisma.EnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel> | $Enums.MembershipDiscountMode
+}
+
+export type NestedEnumMembershipDiscountModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDiscountMode | Prisma.EnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDiscountMode[] | Prisma.ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDiscountModeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipDiscountMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipDiscountModeFilter<$PrismaModel>
+}
+
+export type NestedEnumMembershipDurationFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDuration | Prisma.EnumMembershipDurationFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel> | $Enums.MembershipDuration
+}
+
+export type NestedEnumMembershipDurationWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipDuration | Prisma.EnumMembershipDurationFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipDuration[] | Prisma.ListEnumMembershipDurationFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipDurationWithAggregatesFilter<$PrismaModel> | $Enums.MembershipDuration
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipDurationFilter<$PrismaModel>
+}
+
+export type NestedEnumMembershipItemModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipItemMode | Prisma.EnumMembershipItemModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel> | $Enums.MembershipItemMode
+}
+
+export type NestedEnumMembershipItemModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipItemMode | Prisma.EnumMembershipItemModeFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipItemMode[] | Prisma.ListEnumMembershipItemModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipItemModeWithAggregatesFilter<$PrismaModel> | $Enums.MembershipItemMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipItemModeFilter<$PrismaModel>
+}
+
+export type NestedEnumMembershipStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipStatus | Prisma.EnumMembershipStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel> | $Enums.MembershipStatus
+}
+
+export type NestedEnumMembershipStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipStatus | Prisma.EnumMembershipStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipStatus[] | Prisma.ListEnumMembershipStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipStatusWithAggregatesFilter<$PrismaModel> | $Enums.MembershipStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumMembershipPaymentMethodFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipPaymentMethod | Prisma.EnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel> | $Enums.MembershipPaymentMethod
+}
+
+export type NestedEnumMembershipPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MembershipPaymentMethod | Prisma.EnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  in?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MembershipPaymentMethod[] | Prisma.ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMembershipPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.MembershipPaymentMethod
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMembershipPaymentMethodFilter<$PrismaModel>
+}
+
+export type NestedJsonFilter<$PrismaModel = never> =
+| Prisma.PatchUndefined<
+    Prisma.Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+    Required<NestedJsonFilterBase<$PrismaModel>>
+  >
+| Prisma.OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+export type NestedJsonFilterBase<$PrismaModel = never> = {
+  equals?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+  path?: string[]
+  mode?: Prisma.QueryMode | Prisma.EnumQueryModeFieldRefInput<$PrismaModel>
+  string_contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_starts_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  string_ends_with?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  array_starts_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_ends_with?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  array_contains?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
+  lt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  lte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
+  not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
 }
 
 

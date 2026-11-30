@@ -80,7 +80,14 @@ export const ModelName = {
   StockMovement: 'StockMovement',
   PurchaseOrder: 'PurchaseOrder',
   PurchaseOrderItem: 'PurchaseOrderItem',
-  RateLimitAttempt: 'RateLimitAttempt'
+  RateLimitAttempt: 'RateLimitAttempt',
+  MembershipPlan: 'MembershipPlan',
+  MembershipPlanPrice: 'MembershipPlanPrice',
+  MembershipPlanItem: 'MembershipPlanItem',
+  Membership: 'Membership',
+  MembershipTerm: 'MembershipTerm',
+  MembershipStatusLog: 'MembershipStatusLog',
+  MembershipInvoiceCounter: 'MembershipInvoiceCounter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -472,7 +479,8 @@ export const SalonSettingsScalarFieldEnum = {
   upiId: 'upiId',
   smsEnabled: 'smsEnabled',
   whatsappEnabled: 'whatsappEnabled',
-  emailEnabled: 'emailEnabled'
+  emailEnabled: 'emailEnabled',
+  membershipsEnabled: 'membershipsEnabled'
 } as const
 
 export type SalonSettingsScalarFieldEnum = (typeof SalonSettingsScalarFieldEnum)[keyof typeof SalonSettingsScalarFieldEnum]
@@ -647,12 +655,135 @@ export const RateLimitAttemptScalarFieldEnum = {
 export type RateLimitAttemptScalarFieldEnum = (typeof RateLimitAttemptScalarFieldEnum)[keyof typeof RateLimitAttemptScalarFieldEnum]
 
 
+export const MembershipPlanScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  discountMode: 'discountMode',
+  percentOff: 'percentOff',
+  appliesToServices: 'appliesToServices',
+  appliesToProducts: 'appliesToProducts',
+  allServices: 'allServices',
+  allProducts: 'allProducts',
+  minPurchaseEnabled: 'minPurchaseEnabled',
+  minPurchaseAmount: 'minPurchaseAmount',
+  cardTheme: 'cardTheme',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanScalarFieldEnum = (typeof MembershipPlanScalarFieldEnum)[keyof typeof MembershipPlanScalarFieldEnum]
+
+
+export const MembershipPlanPriceScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  tenantId: 'tenantId',
+  duration: 'duration',
+  price: 'price',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanPriceScalarFieldEnum = (typeof MembershipPlanPriceScalarFieldEnum)[keyof typeof MembershipPlanPriceScalarFieldEnum]
+
+
+export const MembershipPlanItemScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  tenantId: 'tenantId',
+  serviceId: 'serviceId',
+  productId: 'productId',
+  itemMode: 'itemMode',
+  value: 'value',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanItemScalarFieldEnum = (typeof MembershipPlanItemScalarFieldEnum)[keyof typeof MembershipPlanItemScalarFieldEnum]
+
+
+export const MembershipScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  mobile: 'mobile',
+  membershipCode: 'membershipCode',
+  status: 'status',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const MembershipTermScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  planId: 'planId',
+  planName: 'planName',
+  duration: 'duration',
+  startDate: 'startDate',
+  expiryDate: 'expiryDate',
+  basePrice: 'basePrice',
+  gstRate: 'gstRate',
+  cgstAmount: 'cgstAmount',
+  sgstAmount: 'sgstAmount',
+  totalAmount: 'totalAmount',
+  paymentMethod: 'paymentMethod',
+  invoiceNumber: 'invoiceNumber',
+  termNumber: 'termNumber',
+  isRenewal: 'isRenewal',
+  planSnapshot: 'planSnapshot',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipTermScalarFieldEnum = (typeof MembershipTermScalarFieldEnum)[keyof typeof MembershipTermScalarFieldEnum]
+
+
+export const MembershipStatusLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reason: 'reason',
+  changedById: 'changedById',
+  changedAt: 'changedAt'
+} as const
+
+export type MembershipStatusLogScalarFieldEnum = (typeof MembershipStatusLogScalarFieldEnum)[keyof typeof MembershipStatusLogScalarFieldEnum]
+
+
+export const MembershipInvoiceCounterScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  lastNumber: 'lastNumber',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipInvoiceCounterScalarFieldEnum = (typeof MembershipInvoiceCounterScalarFieldEnum)[keyof typeof MembershipInvoiceCounterScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -669,4 +800,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -426,7 +426,14 @@ export const ModelName = {
   StockMovement: 'StockMovement',
   PurchaseOrder: 'PurchaseOrder',
   PurchaseOrderItem: 'PurchaseOrderItem',
-  RateLimitAttempt: 'RateLimitAttempt'
+  RateLimitAttempt: 'RateLimitAttempt',
+  MembershipPlan: 'MembershipPlan',
+  MembershipPlanPrice: 'MembershipPlanPrice',
+  MembershipPlanItem: 'MembershipPlanItem',
+  Membership: 'Membership',
+  MembershipTerm: 'MembershipTerm',
+  MembershipStatusLog: 'MembershipStatusLog',
+  MembershipInvoiceCounter: 'MembershipInvoiceCounter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -442,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tenant" | "user" | "customer" | "service" | "staff" | "staffDesignation" | "salaryHistory" | "payroll" | "appointment" | "appointmentService" | "invoice" | "invoiceItem" | "staffRating" | "serviceCategory" | "loyaltyCard" | "loyaltyTransaction" | "attendance" | "salonSettings" | "holiday" | "waitlistInterest" | "superAdmin" | "payment" | "appSettings" | "supplier" | "productCategory" | "product" | "stockMovement" | "purchaseOrder" | "purchaseOrderItem" | "rateLimitAttempt"
+    modelProps: "tenant" | "user" | "customer" | "service" | "staff" | "staffDesignation" | "salaryHistory" | "payroll" | "appointment" | "appointmentService" | "invoice" | "invoiceItem" | "staffRating" | "serviceCategory" | "loyaltyCard" | "loyaltyTransaction" | "attendance" | "salonSettings" | "holiday" | "waitlistInterest" | "superAdmin" | "payment" | "appSettings" | "supplier" | "productCategory" | "product" | "stockMovement" | "purchaseOrder" | "purchaseOrderItem" | "rateLimitAttempt" | "membershipPlan" | "membershipPlanPrice" | "membershipPlanItem" | "membership" | "membershipTerm" | "membershipStatusLog" | "membershipInvoiceCounter"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2666,6 +2673,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MembershipPlan: {
+      payload: Prisma.$MembershipPlanPayload<ExtArgs>
+      fields: Prisma.MembershipPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        update: {
+          args: Prisma.MembershipPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipPlan>
+        }
+        groupBy: {
+          args: Prisma.MembershipPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipPlanPrice: {
+      payload: Prisma.$MembershipPlanPricePayload<ExtArgs>
+      fields: Prisma.MembershipPlanPriceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipPlanPriceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipPlanPriceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipPlanPriceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipPlanPriceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        findMany: {
+          args: Prisma.MembershipPlanPriceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>[]
+        }
+        create: {
+          args: Prisma.MembershipPlanPriceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        createMany: {
+          args: Prisma.MembershipPlanPriceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipPlanPriceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipPlanPriceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        update: {
+          args: Prisma.MembershipPlanPriceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipPlanPriceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipPlanPriceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipPlanPriceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipPlanPriceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanPricePayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipPlanPriceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipPlanPrice>
+        }
+        groupBy: {
+          args: Prisma.MembershipPlanPriceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanPriceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipPlanPriceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanPriceCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipPlanItem: {
+      payload: Prisma.$MembershipPlanItemPayload<ExtArgs>
+      fields: Prisma.MembershipPlanItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipPlanItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipPlanItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipPlanItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipPlanItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipPlanItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipPlanItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipPlanItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipPlanItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipPlanItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        update: {
+          args: Prisma.MembershipPlanItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipPlanItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipPlanItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipPlanItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipPlanItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPlanItemPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipPlanItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipPlanItem>
+        }
+        groupBy: {
+          args: Prisma.MembershipPlanItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipPlanItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipPlanItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    Membership: {
+      payload: Prisma.$MembershipPayload<ExtArgs>
+      fields: Prisma.MembershipFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        update: {
+          args: Prisma.MembershipUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembership>
+        }
+        groupBy: {
+          args: Prisma.MembershipGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipTerm: {
+      payload: Prisma.$MembershipTermPayload<ExtArgs>
+      fields: Prisma.MembershipTermFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipTermFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipTermFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipTermFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipTermFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipTermFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipTermCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipTermCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipTermCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipTermDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        update: {
+          args: Prisma.MembershipTermUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipTermDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipTermUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipTermUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipTermUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipTermPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipTermAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipTerm>
+        }
+        groupBy: {
+          args: Prisma.MembershipTermGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipTermGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipTermCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipTermCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipStatusLog: {
+      payload: Prisma.$MembershipStatusLogPayload<ExtArgs>
+      fields: Prisma.MembershipStatusLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipStatusLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipStatusLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipStatusLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipStatusLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipStatusLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipStatusLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipStatusLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipStatusLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipStatusLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        update: {
+          args: Prisma.MembershipStatusLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipStatusLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipStatusLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipStatusLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipStatusLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipStatusLogPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipStatusLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipStatusLog>
+        }
+        groupBy: {
+          args: Prisma.MembershipStatusLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipStatusLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipStatusLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipStatusLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    MembershipInvoiceCounter: {
+      payload: Prisma.$MembershipInvoiceCounterPayload<ExtArgs>
+      fields: Prisma.MembershipInvoiceCounterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MembershipInvoiceCounterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MembershipInvoiceCounterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        findFirst: {
+          args: Prisma.MembershipInvoiceCounterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MembershipInvoiceCounterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        findMany: {
+          args: Prisma.MembershipInvoiceCounterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>[]
+        }
+        create: {
+          args: Prisma.MembershipInvoiceCounterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        createMany: {
+          args: Prisma.MembershipInvoiceCounterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MembershipInvoiceCounterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>[]
+        }
+        delete: {
+          args: Prisma.MembershipInvoiceCounterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        update: {
+          args: Prisma.MembershipInvoiceCounterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        deleteMany: {
+          args: Prisma.MembershipInvoiceCounterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MembershipInvoiceCounterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MembershipInvoiceCounterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>[]
+        }
+        upsert: {
+          args: Prisma.MembershipInvoiceCounterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MembershipInvoiceCounterPayload>
+        }
+        aggregate: {
+          args: Prisma.MembershipInvoiceCounterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMembershipInvoiceCounter>
+        }
+        groupBy: {
+          args: Prisma.MembershipInvoiceCounterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInvoiceCounterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MembershipInvoiceCounterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MembershipInvoiceCounterCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3078,7 +3603,8 @@ export const SalonSettingsScalarFieldEnum = {
   upiId: 'upiId',
   smsEnabled: 'smsEnabled',
   whatsappEnabled: 'whatsappEnabled',
-  emailEnabled: 'emailEnabled'
+  emailEnabled: 'emailEnabled',
+  membershipsEnabled: 'membershipsEnabled'
 } as const
 
 export type SalonSettingsScalarFieldEnum = (typeof SalonSettingsScalarFieldEnum)[keyof typeof SalonSettingsScalarFieldEnum]
@@ -3253,12 +3779,135 @@ export const RateLimitAttemptScalarFieldEnum = {
 export type RateLimitAttemptScalarFieldEnum = (typeof RateLimitAttemptScalarFieldEnum)[keyof typeof RateLimitAttemptScalarFieldEnum]
 
 
+export const MembershipPlanScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  discountMode: 'discountMode',
+  percentOff: 'percentOff',
+  appliesToServices: 'appliesToServices',
+  appliesToProducts: 'appliesToProducts',
+  allServices: 'allServices',
+  allProducts: 'allProducts',
+  minPurchaseEnabled: 'minPurchaseEnabled',
+  minPurchaseAmount: 'minPurchaseAmount',
+  cardTheme: 'cardTheme',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanScalarFieldEnum = (typeof MembershipPlanScalarFieldEnum)[keyof typeof MembershipPlanScalarFieldEnum]
+
+
+export const MembershipPlanPriceScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  tenantId: 'tenantId',
+  duration: 'duration',
+  price: 'price',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanPriceScalarFieldEnum = (typeof MembershipPlanPriceScalarFieldEnum)[keyof typeof MembershipPlanPriceScalarFieldEnum]
+
+
+export const MembershipPlanItemScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  tenantId: 'tenantId',
+  serviceId: 'serviceId',
+  productId: 'productId',
+  itemMode: 'itemMode',
+  value: 'value',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipPlanItemScalarFieldEnum = (typeof MembershipPlanItemScalarFieldEnum)[keyof typeof MembershipPlanItemScalarFieldEnum]
+
+
+export const MembershipScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  mobile: 'mobile',
+  membershipCode: 'membershipCode',
+  status: 'status',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const MembershipTermScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  planId: 'planId',
+  planName: 'planName',
+  duration: 'duration',
+  startDate: 'startDate',
+  expiryDate: 'expiryDate',
+  basePrice: 'basePrice',
+  gstRate: 'gstRate',
+  cgstAmount: 'cgstAmount',
+  sgstAmount: 'sgstAmount',
+  totalAmount: 'totalAmount',
+  paymentMethod: 'paymentMethod',
+  invoiceNumber: 'invoiceNumber',
+  termNumber: 'termNumber',
+  isRenewal: 'isRenewal',
+  planSnapshot: 'planSnapshot',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type MembershipTermScalarFieldEnum = (typeof MembershipTermScalarFieldEnum)[keyof typeof MembershipTermScalarFieldEnum]
+
+
+export const MembershipStatusLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reason: 'reason',
+  changedById: 'changedById',
+  changedAt: 'changedAt'
+} as const
+
+export type MembershipStatusLogScalarFieldEnum = (typeof MembershipStatusLogScalarFieldEnum)[keyof typeof MembershipStatusLogScalarFieldEnum]
+
+
+export const MembershipInvoiceCounterScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  lastNumber: 'lastNumber',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MembershipInvoiceCounterScalarFieldEnum = (typeof MembershipInvoiceCounterScalarFieldEnum)[keyof typeof MembershipInvoiceCounterScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -3275,6 +3924,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -3515,6 +4173,90 @@ export type ListEnumAttendanceStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'MembershipDiscountMode'
+ */
+export type EnumMembershipDiscountModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipDiscountMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipDiscountMode[]'
+ */
+export type ListEnumMembershipDiscountModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipDiscountMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipDuration'
+ */
+export type EnumMembershipDurationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipDuration'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipDuration[]'
+ */
+export type ListEnumMembershipDurationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipDuration[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipItemMode'
+ */
+export type EnumMembershipItemModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipItemMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipItemMode[]'
+ */
+export type ListEnumMembershipItemModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipItemMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipStatus'
+ */
+export type EnumMembershipStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipStatus[]'
+ */
+export type ListEnumMembershipStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipPaymentMethod'
+ */
+export type EnumMembershipPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipPaymentMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'MembershipPaymentMethod[]'
+ */
+export type ListEnumMembershipPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipPaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3708,6 +4450,13 @@ export type GlobalOmitConfig = {
   purchaseOrder?: Prisma.PurchaseOrderOmit
   purchaseOrderItem?: Prisma.PurchaseOrderItemOmit
   rateLimitAttempt?: Prisma.RateLimitAttemptOmit
+  membershipPlan?: Prisma.MembershipPlanOmit
+  membershipPlanPrice?: Prisma.MembershipPlanPriceOmit
+  membershipPlanItem?: Prisma.MembershipPlanItemOmit
+  membership?: Prisma.MembershipOmit
+  membershipTerm?: Prisma.MembershipTermOmit
+  membershipStatusLog?: Prisma.MembershipStatusLogOmit
+  membershipInvoiceCounter?: Prisma.MembershipInvoiceCounterOmit
 }
 
 /* Types for Logging */

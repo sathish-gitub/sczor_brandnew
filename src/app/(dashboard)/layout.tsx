@@ -49,6 +49,11 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
       isSubscribed: true,
       plan: true,
       subscriptionEnd: true,
+      settings: {
+        select: {
+          membershipsEnabled: true,
+        },
+      },
     },
   });
 
@@ -77,6 +82,7 @@ export default async function DashboardLayout({ children }: DashboardLayoutProps
       tenantEmail={tenant.email}
       tenantGstNumber={tenant.gstNumber}
       userName={user.name}
+      membershipsEnabled={tenant.settings?.membershipsEnabled ?? false}
     >
       <DashboardShell
         tenantName={tenant.name}
