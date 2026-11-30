@@ -2,6 +2,7 @@ type PaymentMethod = "CASH" | "UPI" | "CARD";
 
 type SummaryInput = {
   subtotal: number;
+  membershipSavings?: number;
   discountValue: number;
   discount: number;
   discountType: "PERCENT" | "FLAT";
@@ -58,6 +59,9 @@ export function PaymentSummary({
 
       <div className="space-y-1 text-sm">
         <p className="flex justify-between"><span className="text-[var(--muted)]">Subtotal</span><span>{formatCurrency(value.subtotal)}</span></p>
+        {value.membershipSavings ? (
+          <p className="flex justify-between text-violet-700"><span>Membership savings</span><span>-{formatCurrency(value.membershipSavings)}</span></p>
+        ) : null}
         <p className="flex justify-between"><span className="text-[var(--muted)]">Discount</span><span>-{formatCurrency(value.discount)}</span></p>
         <p className="flex justify-between"><span className="text-[var(--muted)]">Loyalty Discount</span><span>-{formatCurrency(value.loyaltyDiscount)}</span></p>
         <p className="flex justify-between"><span className="text-[var(--muted)]">C{taxLabel} ({halfRate}%)</span><span>{formatCurrency(value.cgst)}</span></p>

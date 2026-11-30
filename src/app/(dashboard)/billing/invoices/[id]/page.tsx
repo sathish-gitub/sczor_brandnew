@@ -45,6 +45,9 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
             price: true,
             quantity: true,
             amount: true,
+            normalUnitPrice: true,
+            membershipDiscount: true,
+            membershipPlanName: true,
             staff: {
               select: {
                 name: true,
@@ -129,8 +132,12 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
             quantity: item.quantity,
             amount: Number(item.amount),
             staffName: item.staff?.name ?? null,
+            normalUnitPrice: item.normalUnitPrice !== null ? Number(item.normalUnitPrice) : null,
+            membershipDiscount: item.membershipDiscount !== null ? Number(item.membershipDiscount) : null,
+            membershipPlanName: item.membershipPlanName,
           })),
           pointsEarned,
+          membershipSavings: invoice.membershipSavings !== null ? Number(invoice.membershipSavings) : null,
         }}
       />
     </div>

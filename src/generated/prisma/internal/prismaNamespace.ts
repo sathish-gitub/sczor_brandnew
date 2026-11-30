@@ -3459,6 +3459,8 @@ export const InvoiceScalarFieldEnum = {
   appointmentId: 'appointmentId',
   staffId: 'staffId',
   tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  membershipSavings: 'membershipSavings',
   createdAt: 'createdAt'
 } as const
 
@@ -3471,6 +3473,10 @@ export const InvoiceItemScalarFieldEnum = {
   price: 'price',
   quantity: 'quantity',
   amount: 'amount',
+  normalUnitPrice: 'normalUnitPrice',
+  membershipDiscount: 'membershipDiscount',
+  membershipTermId: 'membershipTermId',
+  membershipPlanName: 'membershipPlanName',
   invoiceId: 'invoiceId',
   serviceId: 'serviceId',
   productId: 'productId',

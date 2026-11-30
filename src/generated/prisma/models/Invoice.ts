@@ -32,6 +32,7 @@ export type InvoiceAvgAggregateOutputType = {
   taxAmount: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  membershipSavings: runtime.Decimal | null
 }
 
 export type InvoiceSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type InvoiceSumAggregateOutputType = {
   taxAmount: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  membershipSavings: runtime.Decimal | null
 }
 
 export type InvoiceMinAggregateOutputType = {
@@ -58,6 +60,8 @@ export type InvoiceMinAggregateOutputType = {
   appointmentId: string | null
   staffId: string | null
   tenantId: string | null
+  membershipId: string | null
+  membershipSavings: runtime.Decimal | null
   createdAt: Date | null
 }
 
@@ -77,6 +81,8 @@ export type InvoiceMaxAggregateOutputType = {
   appointmentId: string | null
   staffId: string | null
   tenantId: string | null
+  membershipId: string | null
+  membershipSavings: runtime.Decimal | null
   createdAt: Date | null
 }
 
@@ -96,6 +102,8 @@ export type InvoiceCountAggregateOutputType = {
   appointmentId: number
   staffId: number
   tenantId: number
+  membershipId: number
+  membershipSavings: number
   createdAt: number
   _all: number
 }
@@ -107,6 +115,7 @@ export type InvoiceAvgAggregateInputType = {
   taxAmount?: true
   discount?: true
   total?: true
+  membershipSavings?: true
 }
 
 export type InvoiceSumAggregateInputType = {
@@ -115,6 +124,7 @@ export type InvoiceSumAggregateInputType = {
   taxAmount?: true
   discount?: true
   total?: true
+  membershipSavings?: true
 }
 
 export type InvoiceMinAggregateInputType = {
@@ -133,6 +143,8 @@ export type InvoiceMinAggregateInputType = {
   appointmentId?: true
   staffId?: true
   tenantId?: true
+  membershipId?: true
+  membershipSavings?: true
   createdAt?: true
 }
 
@@ -152,6 +164,8 @@ export type InvoiceMaxAggregateInputType = {
   appointmentId?: true
   staffId?: true
   tenantId?: true
+  membershipId?: true
+  membershipSavings?: true
   createdAt?: true
 }
 
@@ -171,6 +185,8 @@ export type InvoiceCountAggregateInputType = {
   appointmentId?: true
   staffId?: true
   tenantId?: true
+  membershipId?: true
+  membershipSavings?: true
   createdAt?: true
   _all?: true
 }
@@ -277,6 +293,8 @@ export type InvoiceGroupByOutputType = {
   appointmentId: string | null
   staffId: string | null
   tenantId: string
+  membershipId: string | null
+  membershipSavings: runtime.Decimal | null
   createdAt: Date
   _count: InvoiceCountAggregateOutputType | null
   _avg: InvoiceAvgAggregateOutputType | null
@@ -319,6 +337,8 @@ export type InvoiceWhereInput = {
   appointmentId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   staffId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   tenantId?: Prisma.StringFilter<"Invoice"> | string
+  membershipId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  membershipSavings?: Prisma.DecimalNullableFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
@@ -344,6 +364,8 @@ export type InvoiceOrderByWithRelationInput = {
   appointmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   staffId?: Prisma.SortOrderInput | Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   customer?: Prisma.CustomerOrderByWithRelationInput
   appointment?: Prisma.AppointmentOrderByWithRelationInput
@@ -373,6 +395,8 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   customerId?: Prisma.StringFilter<"Invoice"> | string
   staffId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   tenantId?: Prisma.StringFilter<"Invoice"> | string
+  membershipId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  membershipSavings?: Prisma.DecimalNullableFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   appointment?: Prisma.XOR<Prisma.AppointmentNullableScalarRelationFilter, Prisma.AppointmentWhereInput> | null
@@ -398,6 +422,8 @@ export type InvoiceOrderByWithAggregationInput = {
   appointmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   staffId?: Prisma.SortOrderInput | Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.InvoiceCountOrderByAggregateInput
   _avg?: Prisma.InvoiceAvgOrderByAggregateInput
@@ -425,6 +451,8 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   appointmentId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   staffId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   tenantId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  membershipId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  membershipSavings?: Prisma.DecimalNullableWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
 }
 
@@ -440,6 +468,8 @@ export type InvoiceCreateInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
@@ -465,6 +495,8 @@ export type InvoiceUncheckedCreateInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
@@ -482,6 +514,8 @@ export type InvoiceUpdateInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
@@ -507,6 +541,8 @@ export type InvoiceUncheckedUpdateInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -528,6 +564,8 @@ export type InvoiceCreateManyInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
 }
 
@@ -543,6 +581,8 @@ export type InvoiceUpdateManyMutationInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -562,6 +602,8 @@ export type InvoiceUncheckedUpdateManyInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -601,6 +643,8 @@ export type InvoiceCountOrderByAggregateInput = {
   appointmentId?: Prisma.SortOrder
   staffId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -610,6 +654,7 @@ export type InvoiceAvgOrderByAggregateInput = {
   taxAmount?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrder
 }
 
 export type InvoiceMaxOrderByAggregateInput = {
@@ -628,6 +673,8 @@ export type InvoiceMaxOrderByAggregateInput = {
   appointmentId?: Prisma.SortOrder
   staffId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -647,6 +694,8 @@ export type InvoiceMinOrderByAggregateInput = {
   appointmentId?: Prisma.SortOrder
   staffId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
+  membershipId?: Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -656,6 +705,7 @@ export type InvoiceSumOrderByAggregateInput = {
   taxAmount?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  membershipSavings?: Prisma.SortOrder
 }
 
 export type InvoiceScalarRelationFilter = {
@@ -871,6 +921,8 @@ export type InvoiceCreateWithoutTenantInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
@@ -894,6 +946,8 @@ export type InvoiceUncheckedCreateWithoutTenantInput = {
   customerId: string
   appointmentId?: string | null
   staffId?: string | null
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
@@ -944,6 +998,8 @@ export type InvoiceScalarWhereInput = {
   appointmentId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   staffId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   tenantId?: Prisma.StringFilter<"Invoice"> | string
+  membershipId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  membershipSavings?: Prisma.DecimalNullableFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
 }
 
@@ -959,6 +1015,8 @@ export type InvoiceCreateWithoutCustomerInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
   staff?: Prisma.StaffCreateNestedOneWithoutInvoicesInput
@@ -982,6 +1040,8 @@ export type InvoiceUncheckedCreateWithoutCustomerInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
@@ -1025,6 +1085,8 @@ export type InvoiceCreateWithoutStaffInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
@@ -1048,6 +1110,8 @@ export type InvoiceUncheckedCreateWithoutStaffInput = {
   customerId: string
   appointmentId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
@@ -1091,6 +1155,8 @@ export type InvoiceCreateWithoutAppointmentInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   staff?: Prisma.StaffCreateNestedOneWithoutInvoicesInput
@@ -1114,6 +1180,8 @@ export type InvoiceUncheckedCreateWithoutAppointmentInput = {
   customerId: string
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
@@ -1147,6 +1215,8 @@ export type InvoiceUpdateWithoutAppointmentInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   staff?: Prisma.StaffUpdateOneWithoutInvoicesNestedInput
@@ -1170,6 +1240,8 @@ export type InvoiceUncheckedUpdateWithoutAppointmentInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -1187,6 +1259,8 @@ export type InvoiceCreateWithoutItemsInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
@@ -1211,6 +1285,8 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedCreateNestedManyWithoutInvoiceInput
 }
@@ -1243,6 +1319,8 @@ export type InvoiceUpdateWithoutItemsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
@@ -1267,6 +1345,8 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
 }
@@ -1283,6 +1363,8 @@ export type InvoiceCreateWithoutLoyaltyTxnsInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: $Enums.PaymentMethod
   paymentStatus?: $Enums.PaymentStatus
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
   appointment?: Prisma.AppointmentCreateNestedOneWithoutInvoiceInput
@@ -1307,6 +1389,8 @@ export type InvoiceUncheckedCreateWithoutLoyaltyTxnsInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
 }
@@ -1339,6 +1423,8 @@ export type InvoiceUpdateWithoutLoyaltyTxnsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
@@ -1363,6 +1449,8 @@ export type InvoiceUncheckedUpdateWithoutLoyaltyTxnsInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
@@ -1382,6 +1470,8 @@ export type InvoiceCreateManyTenantInput = {
   customerId: string
   appointmentId?: string | null
   staffId?: string | null
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
 }
 
@@ -1397,6 +1487,8 @@ export type InvoiceUpdateWithoutTenantInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
@@ -1420,6 +1512,8 @@ export type InvoiceUncheckedUpdateWithoutTenantInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -1440,6 +1534,8 @@ export type InvoiceUncheckedUpdateManyWithoutTenantInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1458,6 +1554,8 @@ export type InvoiceCreateManyCustomerInput = {
   appointmentId?: string | null
   staffId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
 }
 
@@ -1473,6 +1571,8 @@ export type InvoiceUpdateWithoutCustomerInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
   staff?: Prisma.StaffUpdateOneWithoutInvoicesNestedInput
@@ -1496,6 +1596,8 @@ export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -1516,6 +1618,8 @@ export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1534,6 +1638,8 @@ export type InvoiceCreateManyStaffInput = {
   customerId: string
   appointmentId?: string | null
   tenantId: string
+  membershipId?: string | null
+  membershipSavings?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
 }
 
@@ -1549,6 +1655,8 @@ export type InvoiceUpdateWithoutStaffInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   paymentMethod?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
   appointment?: Prisma.AppointmentUpdateOneWithoutInvoiceNestedInput
@@ -1572,6 +1680,8 @@ export type InvoiceUncheckedUpdateWithoutStaffInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
   loyaltyTxns?: Prisma.LoyaltyTransactionUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -1592,6 +1702,8 @@ export type InvoiceUncheckedUpdateManyWithoutStaffInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipSavings?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1651,6 +1763,8 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   appointmentId?: boolean
   staffId?: boolean
   tenantId?: boolean
+  membershipId?: boolean
+  membershipSavings?: boolean
   createdAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   appointment?: boolean | Prisma.Invoice$appointmentArgs<ExtArgs>
@@ -1677,6 +1791,8 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   appointmentId?: boolean
   staffId?: boolean
   tenantId?: boolean
+  membershipId?: boolean
+  membershipSavings?: boolean
   createdAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   appointment?: boolean | Prisma.Invoice$appointmentArgs<ExtArgs>
@@ -1700,6 +1816,8 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   appointmentId?: boolean
   staffId?: boolean
   tenantId?: boolean
+  membershipId?: boolean
+  membershipSavings?: boolean
   createdAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   appointment?: boolean | Prisma.Invoice$appointmentArgs<ExtArgs>
@@ -1723,10 +1841,12 @@ export type InvoiceSelectScalar = {
   appointmentId?: boolean
   staffId?: boolean
   tenantId?: boolean
+  membershipId?: boolean
+  membershipSavings?: boolean
   createdAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceNumber" | "invoiceDate" | "publicToken" | "subtotal" | "taxRate" | "taxAmount" | "discount" | "total" | "paymentMethod" | "paymentStatus" | "customerId" | "appointmentId" | "staffId" | "tenantId" | "createdAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceNumber" | "invoiceDate" | "publicToken" | "subtotal" | "taxRate" | "taxAmount" | "discount" | "total" | "paymentMethod" | "paymentStatus" | "customerId" | "appointmentId" | "staffId" | "tenantId" | "membershipId" | "membershipSavings" | "createdAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   appointment?: boolean | Prisma.Invoice$appointmentArgs<ExtArgs>
@@ -1775,6 +1895,8 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     appointmentId: string | null
     staffId: string | null
     tenantId: string
+    membershipId: string | null
+    membershipSavings: runtime.Decimal | null
     createdAt: Date
   }, ExtArgs["result"]["invoice"]>
   composites: {}
@@ -2220,6 +2342,8 @@ export interface InvoiceFieldRefs {
   readonly appointmentId: Prisma.FieldRef<"Invoice", 'String'>
   readonly staffId: Prisma.FieldRef<"Invoice", 'String'>
   readonly tenantId: Prisma.FieldRef<"Invoice", 'String'>
+  readonly membershipId: Prisma.FieldRef<"Invoice", 'String'>
+  readonly membershipSavings: Prisma.FieldRef<"Invoice", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>
 }
     

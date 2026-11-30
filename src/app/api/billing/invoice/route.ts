@@ -6,6 +6,9 @@ import { z } from "zod";
 
 import { authOptions } from "@/lib/auth";
 import { checkWriteAccess } from "@/lib/enforceAccess";
+import { computeMembershipBilling, type MembershipBillingLine } from "@/lib/membershipBilling";
+import { getMembershipTermState } from "@/lib/membershipState";
+import type { MembershipPlanSnapshot } from "@/lib/memberships";
 import { prisma } from "@/lib/prisma";
 import { calculateLoyaltyTier } from "@/lib/utils";
 import { buildPublicInvoiceUrl } from "@/lib/whatsappMessages";
@@ -96,6 +99,7 @@ export async function POST(request: Request) {
           silverThreshold: true,
           goldThreshold: true,
           platinumThreshold: true,
+          membershipsEnabled: true,
         },
       }),
       prisma.customer.findFirst({
@@ -225,6 +229,10 @@ export async function POST(request: Request) {
           quantity: item.quantity,
           unitPrice,
           amount,
+          normalUnitPrice: null as number | null,
+          membershipDiscount: 0,
+          membershipTermId: null as string | null,
+          membershipPlanName: null as string | null,
         };
       }
 
@@ -241,6 +249,10 @@ export async function POST(request: Request) {
         quantity: item.quantity,
         unitPrice,
         amount,
+        normalUnitPrice: null as number | null,
+        membershipDiscount: 0,
+        membershipTermId: null as string | null,
+        membershipPlanName: null as string | null,
       };
     });
 
@@ -272,6 +284,73 @@ export async function POST(request: Request) {
           { error: `Insufficient stock for ${product.name}: requested ${quantity}, available ${availableStock}.` },
           { status: 400 },
         );
+      }
+    }
+
+    // Member pricing, applied before manual discount/loyalty/GST so they all
+    // operate on the already-discounted amounts exactly like today. Never
+    // trusts client-sent prices/discounts - everything here is recomputed
+    // server-side from the customer's membership and its point-in-time plan
+    // snapshot. When memberships are disabled or the customer has none, this
+    // is a no-op and every line/total below is byte-identical to before.
+    let invoiceMembershipId: string | null = null;
+    let membershipSavings = 0;
+
+    if (settings?.membershipsEnabled) {
+      const membership = await prisma.membership.findFirst({
+        where: { tenantId, customerId: verifiedCustomer.id },
+        select: {
+          id: true,
+          status: true,
+          terms: {
+            select: { id: true, startDate: true, expiryDate: true, planName: true, planSnapshot: true },
+          },
+        },
+      });
+
+      if (membership) {
+        const billingLines: MembershipBillingLine[] = normalizedItems.map((item, index) => ({
+          key: String(index),
+          type: item.type,
+          id: (item.type === "SERVICE" ? item.serviceId : item.productId) as string,
+          unitPrice: item.unitPrice,
+          quantity: item.quantity,
+        }));
+
+        const billingResult = computeMembershipBilling({
+          membershipsEnabled: true,
+          membership: {
+            status: membership.status,
+            terms: membership.terms.map((term) => ({
+              startDate: term.startDate,
+              expiryDate: term.expiryDate,
+              planName: term.planName,
+              planSnapshot: term.planSnapshot as unknown as MembershipPlanSnapshot,
+            })),
+          },
+          lines: billingLines,
+        });
+
+        if (billingResult.state === "applied") {
+          const currentTerm = membership.terms.find((term) => getMembershipTermState(term) === "CURRENT");
+
+          invoiceMembershipId = membership.id;
+          membershipSavings = billingResult.totalDiscount;
+
+          billingResult.lines.forEach((lineResult, index) => {
+            if (!lineResult.applied) {
+              return;
+            }
+
+            const item = normalizedItems[index];
+            item.normalUnitPrice = item.unitPrice;
+            item.membershipDiscount = lineResult.discountAmount;
+            item.membershipTermId = currentTerm?.id ?? null;
+            item.membershipPlanName = currentTerm?.planName ?? null;
+            item.unitPrice = lineResult.memberUnitPrice;
+            item.amount = lineResult.memberAmount;
+          });
+        }
       }
     }
 
@@ -350,6 +429,8 @@ export async function POST(request: Request) {
             appointmentId: linkedAppointment?.id ?? null,
             // Mirror of the first service line's staff, for backward compatibility.
             staffId: normalizedItems.find((item) => item.type === "SERVICE")?.staffId ?? null,
+            membershipId: invoiceMembershipId,
+            membershipSavings: invoiceMembershipId ? membershipSavings : null,
             items: {
               create: normalizedItems.map((item) => ({
                 name: item.name,
@@ -359,6 +440,10 @@ export async function POST(request: Request) {
                 serviceId: item.serviceId,
                 productId: item.productId,
                 staffId: item.staffId,
+                normalUnitPrice: item.normalUnitPrice,
+                membershipDiscount: item.membershipDiscount > 0 ? item.membershipDiscount : null,
+                membershipTermId: item.membershipTermId,
+                membershipPlanName: item.membershipPlanName,
               })),
             },
           },
@@ -501,6 +586,7 @@ export async function POST(request: Request) {
       discount: Number(created.invoice.discount),
       loyaltyDiscount: created.loyaltyDiscount,
       gst: Number(created.invoice.taxAmount),
+      membershipSavings: created.invoice.membershipSavings !== null ? Number(created.invoice.membershipSavings) : 0,
       pointsEarned: created.pointsEarned,
       totalPoints: created.totalPointsAfter,
       salonName: tenant?.name ?? "",

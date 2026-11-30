@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 
+import type { MembershipBillingLineResult } from "@/lib/membershipBilling";
 import { formatPackSize } from "@/lib/productUnits";
 
 export type POSServiceCartItem = {
@@ -47,6 +48,8 @@ type POSCartProps = {
   onRemove: (key: string) => void;
   onStaffChange: (key: string, staffId: string) => void;
   missingStaffKeys?: Set<string>;
+  /** Keyed by `cartItemKey(item)`. Optional preview-only member pricing - absent/empty when memberships are disabled or no membership applies. */
+  membershipLines?: Map<string, MembershipBillingLineResult>;
 };
 
 function formatCurrency(value: number) {
@@ -65,6 +68,7 @@ export function POSCart({
   onRemove,
   onStaffChange,
   missingStaffKeys,
+  membershipLines,
 }: POSCartProps) {
   return (
     <section className="rounded-xl border border-[var(--border)] bg-white p-4">
@@ -77,6 +81,8 @@ export function POSCart({
           {items.map((item) => {
             const key = cartItemKey(item);
             const isMissingStaff = item.type === "SERVICE" && (missingStaffKeys?.has(key) ?? false);
+            const membershipLine = membershipLines?.get(key);
+            const isMember = membershipLine?.applied ?? false;
 
             return (
               <div
@@ -155,7 +161,16 @@ export function POSCart({
                   )}
 
                   <p className="text-sm font-semibold text-[var(--foreground)]">
-                    {formatCurrency(item.price * item.quantity)}
+                    {isMember ? (
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-xs font-normal text-[var(--muted)] line-through">
+                          {formatCurrency(item.price * item.quantity)}
+                        </span>
+                        <span className="text-violet-700">{formatCurrency(membershipLine!.memberAmount)}</span>
+                      </span>
+                    ) : (
+                      formatCurrency(item.price * item.quantity)
+                    )}
                   </p>
                 </div>
               </div>

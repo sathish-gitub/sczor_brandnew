@@ -30,12 +30,16 @@ export type InvoiceItemAvgAggregateOutputType = {
   price: runtime.Decimal | null
   quantity: number | null
   amount: runtime.Decimal | null
+  normalUnitPrice: runtime.Decimal | null
+  membershipDiscount: runtime.Decimal | null
 }
 
 export type InvoiceItemSumAggregateOutputType = {
   price: runtime.Decimal | null
   quantity: number | null
   amount: runtime.Decimal | null
+  normalUnitPrice: runtime.Decimal | null
+  membershipDiscount: runtime.Decimal | null
 }
 
 export type InvoiceItemMinAggregateOutputType = {
@@ -44,6 +48,10 @@ export type InvoiceItemMinAggregateOutputType = {
   price: runtime.Decimal | null
   quantity: number | null
   amount: runtime.Decimal | null
+  normalUnitPrice: runtime.Decimal | null
+  membershipDiscount: runtime.Decimal | null
+  membershipTermId: string | null
+  membershipPlanName: string | null
   invoiceId: string | null
   serviceId: string | null
   productId: string | null
@@ -56,6 +64,10 @@ export type InvoiceItemMaxAggregateOutputType = {
   price: runtime.Decimal | null
   quantity: number | null
   amount: runtime.Decimal | null
+  normalUnitPrice: runtime.Decimal | null
+  membershipDiscount: runtime.Decimal | null
+  membershipTermId: string | null
+  membershipPlanName: string | null
   invoiceId: string | null
   serviceId: string | null
   productId: string | null
@@ -68,6 +80,10 @@ export type InvoiceItemCountAggregateOutputType = {
   price: number
   quantity: number
   amount: number
+  normalUnitPrice: number
+  membershipDiscount: number
+  membershipTermId: number
+  membershipPlanName: number
   invoiceId: number
   serviceId: number
   productId: number
@@ -80,12 +96,16 @@ export type InvoiceItemAvgAggregateInputType = {
   price?: true
   quantity?: true
   amount?: true
+  normalUnitPrice?: true
+  membershipDiscount?: true
 }
 
 export type InvoiceItemSumAggregateInputType = {
   price?: true
   quantity?: true
   amount?: true
+  normalUnitPrice?: true
+  membershipDiscount?: true
 }
 
 export type InvoiceItemMinAggregateInputType = {
@@ -94,6 +114,10 @@ export type InvoiceItemMinAggregateInputType = {
   price?: true
   quantity?: true
   amount?: true
+  normalUnitPrice?: true
+  membershipDiscount?: true
+  membershipTermId?: true
+  membershipPlanName?: true
   invoiceId?: true
   serviceId?: true
   productId?: true
@@ -106,6 +130,10 @@ export type InvoiceItemMaxAggregateInputType = {
   price?: true
   quantity?: true
   amount?: true
+  normalUnitPrice?: true
+  membershipDiscount?: true
+  membershipTermId?: true
+  membershipPlanName?: true
   invoiceId?: true
   serviceId?: true
   productId?: true
@@ -118,6 +146,10 @@ export type InvoiceItemCountAggregateInputType = {
   price?: true
   quantity?: true
   amount?: true
+  normalUnitPrice?: true
+  membershipDiscount?: true
+  membershipTermId?: true
+  membershipPlanName?: true
   invoiceId?: true
   serviceId?: true
   productId?: true
@@ -217,6 +249,10 @@ export type InvoiceItemGroupByOutputType = {
   price: runtime.Decimal
   quantity: number
   amount: runtime.Decimal
+  normalUnitPrice: runtime.Decimal | null
+  membershipDiscount: runtime.Decimal | null
+  membershipTermId: string | null
+  membershipPlanName: string | null
   invoiceId: string
   serviceId: string | null
   productId: string | null
@@ -252,6 +288,10 @@ export type InvoiceItemWhereInput = {
   price?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"InvoiceItem"> | number
   amount?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
+  membershipPlanName?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   invoiceId?: Prisma.StringFilter<"InvoiceItem"> | string
   serviceId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   productId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
@@ -268,6 +308,10 @@ export type InvoiceItemOrderByWithRelationInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipTermId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipPlanName?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -287,6 +331,10 @@ export type InvoiceItemWhereUniqueInput = Prisma.AtLeast<{
   price?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"InvoiceItem"> | number
   amount?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
+  membershipPlanName?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   invoiceId?: Prisma.StringFilter<"InvoiceItem"> | string
   serviceId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   productId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
@@ -303,6 +351,10 @@ export type InvoiceItemOrderByWithAggregationInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipTermId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipPlanName?: Prisma.SortOrderInput | Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -323,6 +375,10 @@ export type InvoiceItemScalarWhereWithAggregatesInput = {
   price?: Prisma.DecimalWithAggregatesFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntWithAggregatesFilter<"InvoiceItem"> | number
   amount?: Prisma.DecimalWithAggregatesFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.DecimalNullableWithAggregatesFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.DecimalNullableWithAggregatesFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
+  membershipPlanName?: Prisma.StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
   invoiceId?: Prisma.StringWithAggregatesFilter<"InvoiceItem"> | string
   serviceId?: Prisma.StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
   productId?: Prisma.StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
@@ -335,6 +391,10 @@ export type InvoiceItemCreateInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoice: Prisma.InvoiceCreateNestedOneWithoutItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutInvoiceItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
@@ -347,6 +407,10 @@ export type InvoiceItemUncheckedCreateInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   productId?: string | null
@@ -359,6 +423,10 @@ export type InvoiceItemUpdateInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutInvoiceItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
@@ -371,6 +439,10 @@ export type InvoiceItemUncheckedUpdateInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -383,6 +455,10 @@ export type InvoiceItemCreateManyInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   productId?: string | null
@@ -395,6 +471,10 @@ export type InvoiceItemUpdateManyMutationInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type InvoiceItemUncheckedUpdateManyInput = {
@@ -403,6 +483,10 @@ export type InvoiceItemUncheckedUpdateManyInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -425,6 +509,10 @@ export type InvoiceItemCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrder
+  membershipTermId?: Prisma.SortOrder
+  membershipPlanName?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
@@ -435,6 +523,8 @@ export type InvoiceItemAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrder
 }
 
 export type InvoiceItemMaxOrderByAggregateInput = {
@@ -443,6 +533,10 @@ export type InvoiceItemMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrder
+  membershipTermId?: Prisma.SortOrder
+  membershipPlanName?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
@@ -455,6 +549,10 @@ export type InvoiceItemMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrder
+  membershipTermId?: Prisma.SortOrder
+  membershipPlanName?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
@@ -465,6 +563,8 @@ export type InvoiceItemSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  normalUnitPrice?: Prisma.SortOrder
+  membershipDiscount?: Prisma.SortOrder
 }
 
 export type InvoiceItemCreateNestedManyWithoutServiceInput = {
@@ -641,6 +741,10 @@ export type InvoiceItemCreateWithoutServiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoice: Prisma.InvoiceCreateNestedOneWithoutItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
   staff?: Prisma.StaffCreateNestedOneWithoutInvoiceItemsInput
@@ -652,6 +756,10 @@ export type InvoiceItemUncheckedCreateWithoutServiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   productId?: string | null
   staffId?: string | null
@@ -692,6 +800,10 @@ export type InvoiceItemScalarWhereInput = {
   price?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"InvoiceItem"> | number
   amount?: Prisma.DecimalFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.DecimalNullableFilter<"InvoiceItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
+  membershipPlanName?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   invoiceId?: Prisma.StringFilter<"InvoiceItem"> | string
   serviceId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
   productId?: Prisma.StringNullableFilter<"InvoiceItem"> | string | null
@@ -704,6 +816,10 @@ export type InvoiceItemCreateWithoutStaffInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoice: Prisma.InvoiceCreateNestedOneWithoutItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutInvoiceItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
@@ -715,6 +831,10 @@ export type InvoiceItemUncheckedCreateWithoutStaffInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   productId?: string | null
@@ -752,6 +872,10 @@ export type InvoiceItemCreateWithoutInvoiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   service?: Prisma.ServiceCreateNestedOneWithoutInvoiceItemsInput
   product?: Prisma.ProductCreateNestedOneWithoutInvoiceItemsInput
   staff?: Prisma.StaffCreateNestedOneWithoutInvoiceItemsInput
@@ -763,6 +887,10 @@ export type InvoiceItemUncheckedCreateWithoutInvoiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   serviceId?: string | null
   productId?: string | null
   staffId?: string | null
@@ -800,6 +928,10 @@ export type InvoiceItemCreateWithoutProductInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoice: Prisma.InvoiceCreateNestedOneWithoutItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutInvoiceItemsInput
   staff?: Prisma.StaffCreateNestedOneWithoutInvoiceItemsInput
@@ -811,6 +943,10 @@ export type InvoiceItemUncheckedCreateWithoutProductInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   staffId?: string | null
@@ -848,6 +984,10 @@ export type InvoiceItemCreateManyServiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   productId?: string | null
   staffId?: string | null
@@ -859,6 +999,10 @@ export type InvoiceItemUpdateWithoutServiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
   staff?: Prisma.StaffUpdateOneWithoutInvoiceItemsNestedInput
@@ -870,6 +1014,10 @@ export type InvoiceItemUncheckedUpdateWithoutServiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -881,6 +1029,10 @@ export type InvoiceItemUncheckedUpdateManyWithoutServiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -892,6 +1044,10 @@ export type InvoiceItemCreateManyStaffInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   productId?: string | null
@@ -903,6 +1059,10 @@ export type InvoiceItemUpdateWithoutStaffInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutInvoiceItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
@@ -914,6 +1074,10 @@ export type InvoiceItemUncheckedUpdateWithoutStaffInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -925,6 +1089,10 @@ export type InvoiceItemUncheckedUpdateManyWithoutStaffInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -936,6 +1104,10 @@ export type InvoiceItemCreateManyInvoiceInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   serviceId?: string | null
   productId?: string | null
   staffId?: string | null
@@ -947,6 +1119,10 @@ export type InvoiceItemUpdateWithoutInvoiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   service?: Prisma.ServiceUpdateOneWithoutInvoiceItemsNestedInput
   product?: Prisma.ProductUpdateOneWithoutInvoiceItemsNestedInput
   staff?: Prisma.StaffUpdateOneWithoutInvoiceItemsNestedInput
@@ -958,6 +1134,10 @@ export type InvoiceItemUncheckedUpdateWithoutInvoiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -969,6 +1149,10 @@ export type InvoiceItemUncheckedUpdateManyWithoutInvoiceInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -980,6 +1164,10 @@ export type InvoiceItemCreateManyProductInput = {
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: string | null
+  membershipPlanName?: string | null
   invoiceId: string
   serviceId?: string | null
   staffId?: string | null
@@ -991,6 +1179,10 @@ export type InvoiceItemUpdateWithoutProductInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutInvoiceItemsNestedInput
   staff?: Prisma.StaffUpdateOneWithoutInvoiceItemsNestedInput
@@ -1002,6 +1194,10 @@ export type InvoiceItemUncheckedUpdateWithoutProductInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1013,6 +1209,10 @@ export type InvoiceItemUncheckedUpdateManyWithoutProductInput = {
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  normalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipDiscount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  membershipTermId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   staffId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1026,6 +1226,10 @@ export type InvoiceItemSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   price?: boolean
   quantity?: boolean
   amount?: boolean
+  normalUnitPrice?: boolean
+  membershipDiscount?: boolean
+  membershipTermId?: boolean
+  membershipPlanName?: boolean
   invoiceId?: boolean
   serviceId?: boolean
   productId?: boolean
@@ -1042,6 +1246,10 @@ export type InvoiceItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   price?: boolean
   quantity?: boolean
   amount?: boolean
+  normalUnitPrice?: boolean
+  membershipDiscount?: boolean
+  membershipTermId?: boolean
+  membershipPlanName?: boolean
   invoiceId?: boolean
   serviceId?: boolean
   productId?: boolean
@@ -1058,6 +1266,10 @@ export type InvoiceItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   price?: boolean
   quantity?: boolean
   amount?: boolean
+  normalUnitPrice?: boolean
+  membershipDiscount?: boolean
+  membershipTermId?: boolean
+  membershipPlanName?: boolean
   invoiceId?: boolean
   serviceId?: boolean
   productId?: boolean
@@ -1074,13 +1286,17 @@ export type InvoiceItemSelectScalar = {
   price?: boolean
   quantity?: boolean
   amount?: boolean
+  normalUnitPrice?: boolean
+  membershipDiscount?: boolean
+  membershipTermId?: boolean
+  membershipPlanName?: boolean
   invoiceId?: boolean
   serviceId?: boolean
   productId?: boolean
   staffId?: boolean
 }
 
-export type InvoiceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "price" | "quantity" | "amount" | "invoiceId" | "serviceId" | "productId" | "staffId", ExtArgs["result"]["invoiceItem"]>
+export type InvoiceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "price" | "quantity" | "amount" | "normalUnitPrice" | "membershipDiscount" | "membershipTermId" | "membershipPlanName" | "invoiceId" | "serviceId" | "productId" | "staffId", ExtArgs["result"]["invoiceItem"]>
 export type InvoiceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   service?: boolean | Prisma.InvoiceItem$serviceArgs<ExtArgs>
@@ -1114,6 +1330,10 @@ export type $InvoiceItemPayload<ExtArgs extends runtime.Types.Extensions.Interna
     price: runtime.Decimal
     quantity: number
     amount: runtime.Decimal
+    normalUnitPrice: runtime.Decimal | null
+    membershipDiscount: runtime.Decimal | null
+    membershipTermId: string | null
+    membershipPlanName: string | null
     invoiceId: string
     serviceId: string | null
     productId: string | null
@@ -1550,6 +1770,10 @@ export interface InvoiceItemFieldRefs {
   readonly price: Prisma.FieldRef<"InvoiceItem", 'Decimal'>
   readonly quantity: Prisma.FieldRef<"InvoiceItem", 'Int'>
   readonly amount: Prisma.FieldRef<"InvoiceItem", 'Decimal'>
+  readonly normalUnitPrice: Prisma.FieldRef<"InvoiceItem", 'Decimal'>
+  readonly membershipDiscount: Prisma.FieldRef<"InvoiceItem", 'Decimal'>
+  readonly membershipTermId: Prisma.FieldRef<"InvoiceItem", 'String'>
+  readonly membershipPlanName: Prisma.FieldRef<"InvoiceItem", 'String'>
   readonly invoiceId: Prisma.FieldRef<"InvoiceItem", 'String'>
   readonly serviceId: Prisma.FieldRef<"InvoiceItem", 'String'>
   readonly productId: Prisma.FieldRef<"InvoiceItem", 'String'>

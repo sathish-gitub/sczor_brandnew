@@ -41,6 +41,8 @@ type PostBillingBase = {
   salonName: string;
   googleReviewUrl?: string | null;
   publicInvoiceUrl: string;
+  /** Total line-item savings from an applied membership on this invoice, when any. */
+  membershipSavings?: number | null;
 };
 
 export type PostBillingInput =
@@ -60,10 +62,15 @@ export function buildPostBillingMessage(input: PostBillingInput): string {
   const noun = input.isWalkIn ? "visit" : "appointment";
 
   const reviewLine = input.googleReviewUrl ? `\n\nPlease rate us on Google: ${input.googleReviewUrl}` : "";
+  const savingsLine =
+    input.membershipSavings && input.membershipSavings > 0
+      ? `\n\nMembership savings: \u20B9${input.membershipSavings.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+      : "";
 
   return (
     `Hi ${input.customerName},\n\n` +
     `Your ${noun} at ${input.salonName} on ${dateLabel} at ${timeLabel} is completed.` +
+    savingsLine +
     reviewLine +
     `\n\nHere is your invoice: ${input.publicInvoiceUrl}\n\n` +
     `Sincerely,\n${input.salonName}`

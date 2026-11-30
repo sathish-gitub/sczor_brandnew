@@ -14,7 +14,8 @@
     "test:payroll": "tsx --test src/lib/payrollProration.test.ts",
     "test:trial": "tsx --test src/lib/subscription.test.ts",
     "test:export": "tsx scripts/test-export-excel.ts",
-    "test:membership": "tsx --test src/lib/membershipDates.test.ts"
+    "test:membership": "tsx --test src/lib/membershipDates.test.ts",
+    "test:membership-billing": "tsx --test src/lib/membershipBilling.test.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

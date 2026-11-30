@@ -35,8 +35,12 @@ type InvoicePrintProps = {
       quantity: number;
       amount: number;
       staffName: string | null;
+      normalUnitPrice: number | null;
+      membershipDiscount: number | null;
+      membershipPlanName: string | null;
     }>;
     pointsEarned: number;
+    membershipSavings: number | null;
   };
   tenant: {
     name: string;
@@ -109,6 +113,7 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
           isWalkIn: false,
           appointmentDate: invoice.appointment.appointmentDate,
           appointmentTime: invoice.appointment.appointmentTime,
+          membershipSavings: invoice.membershipSavings,
         })
       : buildPostBillingMessage({
           customerName: invoice.customer?.name ?? "",
@@ -117,6 +122,7 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
           publicInvoiceUrl,
           isWalkIn: true,
           invoiceDate: invoice.invoiceDate,
+          membershipSavings: invoice.membershipSavings,
         });
 
     const url = `https://wa.me/91${phone}?text=${encodeURIComponent(message)}`;
@@ -232,7 +238,18 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
                   <td className="py-2">{index + 1}</td>
                   <td className="py-2">{item.name}</td>
                   <td className="py-2">{item.staffName ?? "—"}</td>
-                  <td className="py-2">{formatCurrency(item.price)}</td>
+                  <td className="py-2">
+                    {item.normalUnitPrice !== null && item.normalUnitPrice > item.price ? (
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-xs text-[var(--muted)] line-through">
+                          {formatCurrency(item.normalUnitPrice)}
+                        </span>
+                        <span>{formatCurrency(item.price)}</span>
+                      </span>
+                    ) : (
+                      formatCurrency(item.price)
+                    )}
+                  </td>
                   <td className="py-2">{item.quantity}</td>
                   <td className="py-2 text-right">{formatCurrency(item.amount)}</td>
                 </tr>
@@ -247,6 +264,12 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
           <p className="flex justify-between"><span className="text-[var(--muted)]">Subtotal</span><span>{formatCurrency(invoice.subtotal)}</span></p>
           <p className="flex justify-between"><span className="text-[var(--muted)]">CGST (9%)</span><span>{formatCurrency(cgst)}</span></p>
           <p className="flex justify-between"><span className="text-[var(--muted)]">SGST (9%)</span><span>{formatCurrency(sgst)}</span></p>
+          {invoice.membershipSavings ? (
+            <p className="flex justify-between text-violet-700">
+              <span>Membership savings</span>
+              <span>-{formatCurrency(invoice.membershipSavings)}</span>
+            </p>
+          ) : null}
           <p className="flex justify-between"><span className="text-[var(--muted)]">Discount</span><span>-{formatCurrency(invoice.discount)}</span></p>
           <p className="flex justify-between"><span className="text-[var(--muted)]">Loyalty Discount</span><span>-{formatCurrency(invoice.loyaltyDiscount)}</span></p>
           <p className="mt-2 flex justify-between border-t border-[var(--border)] pt-2 text-base font-bold">

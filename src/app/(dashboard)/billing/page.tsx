@@ -9,7 +9,9 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PaymentSummary } from "@/components/billing/PaymentSummary";
 import { POSCart, cartItemKey, type POSCartItem, type POSStaffOption } from "@/components/billing/POSCart";
+import { computeMembershipBilling, type MembershipBillingLine, type MembershipBillingMembershipTerm } from "@/lib/membershipBilling";
 import { formatStock } from "@/lib/productUnits";
+import { formatISTDateDDMMYYYY } from "@/lib/time";
 import { buildPostBillingMessage } from "@/lib/whatsappMessages";
 
 type ServiceItem = {
@@ -57,12 +59,18 @@ type CheckoutSuccess = {
   googleReviewUrl: string;
   publicInvoiceUrl: string;
   appointment: { appointmentDate: string; appointmentTime: string } | null;
+  membershipSavings: number;
 };
 
 type ToastMessage = {
   id: string;
   tone: "success" | "error";
   text: string;
+};
+
+type RawMembership = {
+  status: "ACTIVE" | "INACTIVE";
+  terms: MembershipBillingMembershipTerm[];
 };
 
 function roundMoney(value: number) {
@@ -141,6 +149,7 @@ export default function BillingPage() {
   const [taxLabel, setTaxLabel] = useState("GST");
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [membershipRaw, setMembershipRaw] = useState<RawMembership | null>(null);
 
   function pushToast(tone: "success" | "error", text: string) {
     const id = toastId();
@@ -358,6 +367,45 @@ export default function BillingPage() {
     };
   }, [mobileInput]);
 
+  // Read-only preview only - the server is the source of truth and
+  // recomputes everything itself at checkout. No request at all when
+  // memberships are disabled or no customer is selected.
+  useEffect(() => {
+    const customerId = customer?.id;
+
+    if (!access.membershipsEnabled || !customerId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMembershipRaw(null);
+      return;
+    }
+
+    let active = true;
+
+    async function loadMembership() {
+      const response = await fetch(`/api/billing/membership?customerId=${customerId}`, { cache: "no-store" });
+      const payload = (await response.json().catch(() => null)) as
+        | { membershipsEnabled: boolean; membership: RawMembership | null }
+        | null;
+
+      if (!active) {
+        return;
+      }
+
+      if (!response.ok || !payload) {
+        setMembershipRaw(null);
+        return;
+      }
+
+      setMembershipRaw(payload.membershipsEnabled ? payload.membership : null);
+    }
+
+    loadMembership();
+
+    return () => {
+      active = false;
+    };
+  }, [access.membershipsEnabled, customer?.id]);
+
   const categories = useMemo(() => {
     return ["ALL", ...Array.from(new Set(services.map((item) => item.category)))];
   }, [services]);
@@ -559,15 +607,57 @@ export default function BillingPage() {
   }
 
   const subtotal = useMemo(() => roundMoney(cart.reduce((sum, item) => sum + item.price * item.quantity, 0)), [cart]);
+
+  const membershipLines = useMemo<MembershipBillingLine[]>(
+    () =>
+      cart.map((item) => ({
+        key: cartItemKey(item),
+        type: item.type,
+        id: item.type === "SERVICE" ? item.serviceId : item.productId,
+        unitPrice: item.price,
+        quantity: item.quantity,
+      })),
+    [cart],
+  );
+
+  const membershipPreview = useMemo(
+    () =>
+      computeMembershipBilling({
+        membershipsEnabled: access.membershipsEnabled,
+        membership: membershipRaw,
+        lines: membershipLines,
+      }),
+    [access.membershipsEnabled, membershipRaw, membershipLines],
+  );
+
+  const membershipLineMap = useMemo(
+    () => new Map(membershipPreview.lines.map((line) => [line.key, line])),
+    [membershipPreview],
+  );
+
+  const membershipSavings = membershipPreview.state === "applied" ? membershipPreview.totalDiscount : 0;
+
+  // Member prices apply before the manual discount/loyalty/GST chain, so
+  // everything below operates on the member-price amount exactly like the
+  // server does - with membershipSavings at 0 (no membership, disabled, or
+  // not applied) this is identical to today's numbers.
+  const amountAfterMembership = useMemo(
+    () => roundMoney(Math.max(0, subtotal - membershipSavings)),
+    [subtotal, membershipSavings],
+  );
+
   const discount = useMemo(() => {
     if (discountType === "PERCENT") {
-      return roundMoney(Math.min(subtotal, (subtotal * Math.max(0, discountValue)) / 100));
+      return roundMoney(Math.min(amountAfterMembership, (amountAfterMembership * Math.max(0, discountValue)) / 100));
     }
 
-    return roundMoney(Math.min(subtotal, Math.max(0, discountValue)));
-  }, [subtotal, discountType, discountValue]);
+    return roundMoney(Math.min(amountAfterMembership, Math.max(0, discountValue)));
+  }, [amountAfterMembership, discountType, discountValue]);
 
-  const afterDiscount = useMemo(() => roundMoney(Math.max(0, subtotal - discount)), [subtotal, discount]);
+  const afterDiscount = useMemo(
+    () => roundMoney(Math.max(0, amountAfterMembership - discount)),
+    [amountAfterMembership, discount],
+  );
   const loyaltyMax = useMemo(
     () => Math.min(customer?.loyalty.totalPoints ?? 0, Math.floor(afterDiscount)),
     [customer?.loyalty.totalPoints, afterDiscount],
@@ -585,6 +675,41 @@ export default function BillingPage() {
   const cgst = useMemo(() => roundMoney(gst / 2), [gst]);
   const sgst = useMemo(() => roundMoney(gst / 2), [gst]);
   const total = useMemo(() => roundMoney(taxableAmount + gst), [taxableAmount, gst]);
+
+  // Membership badge/note text for the Customer card, derived purely from
+  // the preview above - no override or switch-off control here.
+  const membershipBadge = useMemo(() => {
+    if (!customer || membershipPreview.state === "none") {
+      return null;
+    }
+
+    const planName = membershipPreview.term?.planName ?? "";
+    const validTill = membershipPreview.term?.expiryDate
+      ? formatISTDateDDMMYYYY(membershipPreview.term.expiryDate)
+      : "Lifetime";
+
+    if (membershipPreview.state === "applied" || membershipPreview.state === "minimum_not_met") {
+      return { tone: "member" as const, text: `Member: ${planName} (valid till ${validTill})` };
+    }
+
+    if (membershipPreview.state === "expired") {
+      return { tone: "muted" as const, text: `Membership expired on ${validTill}` };
+    }
+
+    if (membershipPreview.state === "pending") {
+      return {
+        tone: "muted" as const,
+        text: `Membership starts ${membershipPreview.term ? formatISTDateDDMMYYYY(membershipPreview.term.startDate) : ""}`,
+      };
+    }
+
+    return { tone: "muted" as const, text: "Membership is inactive" };
+  }, [customer, membershipPreview]);
+
+  const membershipMinimumNote =
+    membershipPreview.state === "minimum_not_met"
+      ? `Minimum bill ${formatCurrency(membershipPreview.minimumRequired ?? 0)} for membership price`
+      : null;
 
   async function completePayment() {
     if (cart.length === 0) {
@@ -656,6 +781,7 @@ export default function BillingPage() {
           googleReviewUrl?: string;
           publicInvoiceUrl?: string;
           appointment?: { appointmentDate: string; appointmentTime: string } | null;
+          membershipSavings?: number;
         }
       | null;
 
@@ -679,6 +805,7 @@ export default function BillingPage() {
       googleReviewUrl: payload.googleReviewUrl ?? "",
       publicInvoiceUrl: payload.publicInvoiceUrl ?? "",
       appointment: payload.appointment ?? null,
+      membershipSavings: payload.membershipSavings ?? 0,
     });
 
     setProcessingPayment(false);
@@ -708,6 +835,11 @@ export default function BillingPage() {
         <p className="mt-4 text-sm text-[var(--muted)]">Invoice #{success.invoiceNumber}</p>
         <p className="text-sm text-[var(--muted)]">Customer: {success.customerName}</p>
         <p className="text-sm text-[var(--muted)]">Amount: {formatCurrency(success.total)}</p>
+        {success.membershipSavings > 0 ? (
+          <p className="text-sm font-semibold text-violet-700">
+            Membership savings: -{formatCurrency(success.membershipSavings)}
+          </p>
+        ) : null}
 
         <p className="mt-4 text-sm font-semibold text-amber-700">
           {success.pointsEarned} loyalty points earned. Total points: {success.totalPoints}
@@ -737,6 +869,7 @@ export default function BillingPage() {
                   isWalkIn: false,
                   appointmentDate: success.appointment.appointmentDate,
                   appointmentTime: success.appointment.appointmentTime,
+                  membershipSavings: success.membershipSavings,
                 })
               : buildPostBillingMessage({
                   customerName: success.customerName,
@@ -745,6 +878,7 @@ export default function BillingPage() {
                   publicInvoiceUrl: success.publicInvoiceUrl,
                   isWalkIn: true,
                   invoiceDate: success.invoiceDate,
+                  membershipSavings: success.membershipSavings,
                 });
 
             return (
@@ -987,6 +1121,18 @@ export default function BillingPage() {
               <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
                 <p className="text-sm font-semibold text-emerald-700">{customer.name}</p>
                 <p className="text-xs text-emerald-700">Loyalty: {customer.loyalty.totalPoints} pts = {formatCurrency(customer.loyalty.totalPoints)}</p>
+                {membershipBadge ? (
+                  <p
+                    className={`mt-1 text-xs font-semibold ${
+                      membershipBadge.tone === "member" ? "text-violet-700" : "text-slate-500"
+                    }`}
+                  >
+                    {membershipBadge.text}
+                  </p>
+                ) : null}
+                {membershipMinimumNote ? (
+                  <p className="mt-1 text-xs font-semibold text-amber-700">{membershipMinimumNote}</p>
+                ) : null}
               </div>
             ) : null}
 
@@ -1018,6 +1164,7 @@ export default function BillingPage() {
             onRemove={removeFromCart}
             onStaffChange={updateCartStaff}
             missingStaffKeys={missingStaffKeys}
+            membershipLines={membershipLineMap}
           />
 
           <PaymentSummary
@@ -1025,6 +1172,7 @@ export default function BillingPage() {
             taxLabel={taxLabel}
             value={{
               subtotal,
+              membershipSavings,
               discountValue,
               discount,
               discountType,

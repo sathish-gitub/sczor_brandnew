@@ -178,6 +178,7 @@ export async function GET(request: Request) {
       total: Number(invoice.total),
       paymentMethod: invoice.paymentMethod,
       paymentStatus: invoice.paymentStatus,
+      membershipSavings: invoice.membershipSavings !== null ? Number(invoice.membershipSavings) : 0,
     }));
 
     return NextResponse.json({

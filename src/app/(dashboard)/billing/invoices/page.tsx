@@ -22,6 +22,7 @@ type InvoiceRow = {
   total: number;
   paymentMethod: "CASH" | "UPI" | "CARD" | "WALLET";
   paymentStatus: "PENDING" | "PAID" | "CANCELLED" | "REFUNDED";
+  membershipSavings: number;
 };
 
 type InvoicesResponse = {
@@ -184,6 +185,7 @@ export default function InvoicesPage() {
         { header: "GST", key: "gst", type: "currency" as const },
         { header: "Discount", key: "discount", type: "currency" as const },
         { header: "Loyalty Discount", key: "loyaltyDiscount", type: "number" as const },
+        { header: "Membership Savings", key: "membershipSavings", type: "currency" as const },
         { header: "Total", key: "total", type: "currency" as const },
         { header: "Payment", key: "paymentMethod", type: "text" as const },
         { header: "Status", key: "paymentStatus", type: "text" as const },
