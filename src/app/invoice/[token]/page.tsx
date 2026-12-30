@@ -103,6 +103,7 @@ export default async function PublicInvoicePage({ params }: { params: Promise<{ 
           subtotal: Number(invoice.subtotal),
           discount: Number(invoice.discount),
           loyaltyDiscount,
+          taxRate: Number(invoice.taxRate),
           taxAmount: Number(invoice.taxAmount),
           total: Number(invoice.total),
           paymentMethod: invoice.paymentMethod,

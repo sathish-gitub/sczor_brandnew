@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+import { formatGstPercent, getInvoiceGstPercents } from "@/lib/gstLabels";
 import { buildPostBillingMessage, buildPublicInvoiceUrl } from "@/lib/whatsappMessages";
 
 type InvoicePrintProps = {
@@ -14,6 +15,7 @@ type InvoicePrintProps = {
     subtotal: number;
     discount: number;
     loyaltyDiscount: number;
+    taxRate: number;
     taxAmount: number;
     total: number;
     paymentMethod: string;
@@ -85,6 +87,7 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
   const [logoFailed, setLogoFailed] = useState(false);
   const cgst = invoice.taxAmount / 2;
   const sgst = invoice.taxAmount / 2;
+  const { cgstPercent, sgstPercent } = getInvoiceGstPercents(invoice);
   const locationLine = [[tenant.city, tenant.state].filter(Boolean).join(", "), tenant.pincode]
     .filter(Boolean)
     .join(" - ");
@@ -262,8 +265,8 @@ export function InvoicePrint({ invoice, tenant, variant = "dashboard" }: Invoice
 
         <div className="ml-auto w-full max-w-xs space-y-1 text-sm">
           <p className="flex justify-between"><span className="text-[var(--muted)]">Subtotal</span><span>{formatCurrency(invoice.subtotal)}</span></p>
-          <p className="flex justify-between"><span className="text-[var(--muted)]">CGST (9%)</span><span>{formatCurrency(cgst)}</span></p>
-          <p className="flex justify-between"><span className="text-[var(--muted)]">SGST (9%)</span><span>{formatCurrency(sgst)}</span></p>
+          <p className="flex justify-between"><span className="text-[var(--muted)]">CGST ({formatGstPercent(cgstPercent)})</span><span>{formatCurrency(cgst)}</span></p>
+          <p className="flex justify-between"><span className="text-[var(--muted)]">SGST ({formatGstPercent(sgstPercent)})</span><span>{formatCurrency(sgst)}</span></p>
           {invoice.membershipSavings ? (
             <p className="flex justify-between text-violet-700">
               <span>Membership savings</span>
