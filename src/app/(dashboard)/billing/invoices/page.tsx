@@ -6,7 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import { ExportButtons } from "@/components/reports/ExportButtons";
 import { FilterChips } from "@/components/reports/FilterChips";
 import { useAccess } from "@/contexts/AccessContext";
-import { formatFiltersLabel, formatPeriodRange, toExportSalonDetails } from "@/lib/exportReport";
+import { formatFiltersLabel, toExportSalonDetails } from "@/lib/exportReport";
+import {
+  INVOICE_EXPORT_ROW_LIMIT,
+  invoiceCapWarning,
+  invoicePeriodText,
+  selectedSummaryItems,
+  type SelectedInvoiceSummary,
+} from "@/lib/invoiceExport";
 
 type InvoiceRow = {
   id: string;
@@ -33,6 +40,7 @@ type InvoicesResponse = {
     total: number;
   };
   summary: {
+    selected: SelectedInvoiceSummary;
     todayRevenue: number;
     monthRevenue: number;
     totalInvoices: number;
@@ -46,6 +54,12 @@ function formatCurrency(value: number) {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+function formatSummaryValue(value: string | number, type?: string) {
+  return type === "currency"
+    ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(value))
+    : Number(value).toLocaleString("en-IN");
 }
 
 function formatDate(value: string) {
@@ -164,18 +178,15 @@ export default function InvoicesPage() {
       query ? { label: "Search", value: query } : null,
     ]);
 
+    const capWarning = invoiceCapWarning(data.pagination.total, data.items.length);
+
     return {
       title: "Invoices",
       salon: toExportSalonDetails(access),
-      ...(fromDate || toDate ? formatPeriodRange(fromDate || toDate, toDate || fromDate) : {}),
+      headerLines: [invoicePeriodText(fromDate, toDate), ...(capWarning ? [capWarning] : [])],
       filtersLabel,
       generatedBy: access.userName,
-      summary: [
-        { label: "Today's Revenue", value: data.summary.todayRevenue, type: "currency" as const },
-        { label: "This Month Revenue", value: data.summary.monthRevenue, type: "currency" as const },
-        { label: "Total Invoices", value: data.summary.totalInvoices, type: "number" as const },
-        { label: "Average Invoice Value", value: data.summary.averageInvoiceValue, type: "currency" as const },
-      ],
+      summary: selectedSummaryItems(data.summary.selected),
       columns: [
         { header: "Invoice#", key: "invoiceNumber", type: "text" as const },
         { header: "Date", key: "invoiceDate", type: "date" as const },
@@ -194,6 +205,11 @@ export default function InvoicesPage() {
       filename: `sczor-invoices-${fromDate || "all"}_to_${toDate || "all"}`,
     };
   }
+
+  // Hidden while reloading or after an error, so figures never sit under filters they don't match.
+  const selected = !loading && !error ? payload?.summary.selected : undefined;
+  const selectedItems = selectedSummaryItems(selected ?? { invoiceCount: 0, revenue: 0, gst: 0, netRevenue: 0 });
+  const capped = selected !== undefined && selected.invoiceCount > INVOICE_EXPORT_ROW_LIMIT;
 
   const summary = useMemo(
     () =>
@@ -231,19 +247,19 @@ export default function InvoicesPage() {
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-xl border border-[var(--border)] bg-white p-4">
-          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Today&apos;s Revenue</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Revenue Today (fixed)</p>
           <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{formatCurrency(summary.todayRevenue)}</p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-white p-4">
-          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">This Month Revenue</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Revenue This Month (fixed)</p>
           <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{formatCurrency(summary.monthRevenue)}</p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-white p-4">
-          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Total Invoices</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Paid Invoices (all time)</p>
           <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{summary.totalInvoices}</p>
         </div>
         <div className="rounded-xl border border-[var(--border)] bg-white p-4">
-          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Average Invoice Value</p>
+          <p className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">Average Invoice Value (all time)</p>
           <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{formatCurrency(summary.averageInvoiceValue)}</p>
         </div>
       </section>
@@ -288,6 +304,28 @@ export default function InvoicesPage() {
             className="h-10 rounded-xl border border-[var(--border)] px-3 text-sm lg:col-span-2"
           />
         </div>
+      </section>
+
+      <section aria-label="Selected range" className="rounded-xl border border-[var(--border)] bg-white p-4">
+        <h2 className="text-base font-semibold text-[var(--foreground)]">Selected range</h2>
+        <p className="text-xs text-[var(--muted)]">
+          {invoicePeriodText(fromDate, toDate)}. Follows the date, payment mode and search filters.
+        </p>
+        <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {selectedItems.map((item) => (
+            <div key={item.label}>
+              <dt className="text-xs uppercase tracking-[0.08em] text-[var(--muted)]">{item.label}</dt>
+              <dd className="mt-1 text-2xl font-bold text-[var(--foreground)]">
+                {selected ? formatSummaryValue(item.value, item.type) : "\u2014"}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {capped ? (
+          <p role="alert" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">
+            Downloads list only the newest {INVOICE_EXPORT_ROW_LIMIT.toLocaleString("en-IN")} invoices. Narrow the filters to get every row.
+          </p>
+        ) : null}
       </section>
 
       {loading ? (

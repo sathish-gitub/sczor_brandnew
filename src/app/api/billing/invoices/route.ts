@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 
 import { authOptions } from "@/lib/auth";
+import { INVOICE_EXPORT_ROW_LIMIT } from "@/lib/invoiceExport";
 import { prisma } from "@/lib/prisma";
 import { istDayBounds, istMonthBounds, todayISTDateString } from "@/lib/time";
 
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
   const page = Math.max(1, Number(url.searchParams.get("page") ?? "1"));
   const isExport = url.searchParams.get("export") === "true";
   const limit = isExport
-    ? 10000
+    ? INVOICE_EXPORT_ROW_LIMIT
     : Math.min(50, Math.max(1, Number(url.searchParams.get("limit") ?? "20")));
   const search = url.searchParams.get("search")?.trim() ?? "";
   const paymentMethod = url.searchParams.get("paymentMethod")?.trim();
@@ -147,6 +148,17 @@ export async function GET(request: Request) {
       }),
     ]);
 
+    // Same filters as the list, narrowed to PAID. AND keeps the list's own conditions intact.
+    const selectedAggregate = await prisma.invoice.aggregate({
+      _sum: {
+        total: true,
+        taxAmount: true,
+      },
+      where: { AND: [where, { paymentStatus: "PAID" }] },
+    });
+    const selectedRevenue = Number(selectedAggregate._sum.total ?? 0);
+    const selectedGst = Number(selectedAggregate._sum.taxAmount ?? 0);
+
     const totalPaidInvoices = await prisma.invoice.count({
       where: {
         tenantId: session.user.tenantId,
@@ -190,6 +202,12 @@ export async function GET(request: Request) {
         totalPages: Math.max(1, Math.ceil(total / limit)),
       },
       summary: {
+        selected: {
+          invoiceCount: total,
+          revenue: selectedRevenue,
+          gst: selectedGst,
+          netRevenue: Math.round((selectedRevenue - selectedGst) * 100) / 100,
+        },
         todayRevenue: Number(todayAggregate._sum.total ?? 0),
         monthRevenue: Number(monthAggregate._sum.total ?? 0),
         totalInvoices: totalPaidInvoices,
