@@ -461,3 +461,26 @@ export function formatDays(days: number): string {
   if (rounded === 0.5) return "0.5 day";
   return `${rounded} days`;
 }
+
+/**
+ * A Date for an Excel cell. Excel has no timezones and ExcelJS writes a Date's
+ * UTC fields, so this returns a Date whose UTC fields read as the IST calendar
+ * date and wall-clock time. Only for writing spreadsheet cells: it is not the
+ * same instant as the input. A "YYYY-MM-DD" string is already a calendar date
+ * and stays at 00:00. Returns null for a value that is not a date.
+ */
+export function toExcelISTDate(value: Date | string): Date | null {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const dateOnly = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(dateOnly.getTime()) ? null : dateOnly;
+  }
+
+  const instant = typeof value === "string" ? new Date(value) : value;
+  if (Number.isNaN(instant.getTime())) {
+    return null;
+  }
+
+  const dateStr = toISTDateString(instant);
+  const sinceISTMidnight = instant.getTime() - startOfDayIST(dateStr).getTime();
+  return new Date(Date.parse(`${dateStr}T00:00:00Z`) + sinceISTMidnight);
+}

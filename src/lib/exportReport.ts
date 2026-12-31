@@ -1,5 +1,5 @@
 import type { SalonDetails } from "@/contexts/AccessContext";
-import { formatISTDateDDMMYYYY, formatISTInstantTime12Hour } from "@/lib/time";
+import { formatISTDateDDMMYYYY, formatISTInstantTime12Hour, toExcelISTDate } from "@/lib/time";
 
 export type ExportColumnType = "text" | "number" | "currency" | "date" | "percent";
 export type ExportColumnAlign = "left" | "center" | "right";
@@ -372,8 +372,7 @@ function toCellValue(raw: unknown, type: ExportColumnType = "text") {
       return Number.isFinite(num) ? num / 100 : raw;
     }
     case "date": {
-      const date = raw instanceof Date ? raw : new Date(String(raw));
-      return Number.isNaN(date.getTime()) ? String(raw) : date;
+      return toExcelISTDate(raw instanceof Date ? raw : String(raw)) ?? String(raw);
     }
     default:
       return String(raw);
