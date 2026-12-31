@@ -19,6 +19,7 @@ import { FilterChips } from "@/components/reports/FilterChips";
 import { RevenueChart } from "@/components/reports/RevenueChart";
 import { StatCard } from "@/components/reports/StatCard";
 import { useAccess } from "@/contexts/AccessContext";
+import { checkCustomRange, getISTPresetRange, type DateRangePreset } from "@/lib/dateRange";
 import { formatPeriodRange, toExportSalonDetails } from "@/lib/exportReport";
 
 type ReportCard = {
@@ -41,24 +42,16 @@ const REPORT_CARDS: ReportCard[] = [
   { label: "Attendance", description: "Present, absent, leave and week off.", href: "/attendance/reports", icon: Clock },
 ];
 
-function toDateString(date: Date) {
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, "0");
-  const day = `${date.getDate()}`.padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
+const REVENUE_CARDS: Array<{ preset: DateRangePreset; label: string }> = [
+  { preset: "today", label: "Today's Revenue" },
+  { preset: "week", label: "This Week's Revenue" },
+  { preset: "month", label: "This Month's Revenue" },
+  { preset: "year", label: "This Year's Revenue" },
+];
 
 function thisWeekRange() {
-  const now = new Date();
-  const day = (now.getDay() + 6) % 7;
-  const start = new Date(now);
-  start.setDate(now.getDate() - day);
-  start.setHours(0, 0, 0, 0);
-
-  const end = new Date(now);
-  end.setHours(23, 59, 59, 999);
-
-  return { startDate: toDateString(start), endDate: toDateString(end) };
+  const { fromStr, toStr } = getISTPresetRange("week");
+  return { startDate: fromStr, endDate: toStr };
 }
 
 function formatCurrency(value: number) {
@@ -71,17 +64,55 @@ export default function ReportsOverviewPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [totals, setTotals] = useState({
-    todayRevenue: 0,
-    weekRevenue: 0,
-    monthRevenue: 0,
-    yearRevenue: 0,
-  });
+  // null until that card's own request has succeeded.
+  const [totals, setTotals] = useState<Array<number | null>>(() => REVENUE_CARDS.map(() => null));
+  const [totalsError, setTotalsError] = useState<string | null>(null);
 
   const [daily, setDaily] = useState<Array<{ date: string; revenue: number }>>([]);
   const [services, setServices] = useState<Array<{ service: string; count: number; revenue: number; sharePercent: number }>>([]);
 
+  const rangeCheck = checkCustomRange(range.startDate, range.endDate);
+  const rangeError = rangeCheck.ok ? null : rangeCheck.error;
+
+  // Each card asks for its own IST period, whatever range is selected below.
   useEffect(() => {
+    let active = true;
+
+    async function loadTotal({ preset }: (typeof REVENUE_CARDS)[number]) {
+      try {
+        const { fromStr, toStr } = getISTPresetRange(preset);
+        const params = new URLSearchParams({ startDate: fromStr, endDate: toStr });
+        const response = await fetch(`/api/reports/revenue?${params.toString()}`, { cache: "no-store" });
+        const payload = (await response.json().catch(() => null)) as { totals?: { grossRevenue: number } } | null;
+        return response.ok ? (payload?.totals?.grossRevenue ?? null) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadTotals() {
+      const results = await Promise.all(REVENUE_CARDS.map(loadTotal));
+
+      if (!active) {
+        return;
+      }
+
+      setTotals(results);
+      setTotalsError(results.includes(null) ? "Unable to load some revenue totals. Please reload the page." : null);
+    }
+
+    loadTotals();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (rangeError) {
+      return;
+    }
+
     let active = true;
 
     async function load() {
@@ -101,7 +132,6 @@ export default function ReportsOverviewPage() {
       const overviewPayload = (await overviewResp.json().catch(() => null)) as
         | {
             error?: string;
-            totals?: { grossRevenue: number };
             daily?: Array<{ date: string; revenue: number }>;
           }
         | null;
@@ -119,13 +149,6 @@ export default function ReportsOverviewPage() {
         return;
       }
 
-      const gross = overviewPayload?.totals?.grossRevenue ?? 0;
-      setTotals({
-        todayRevenue: dailyRevenueFor(0, overviewPayload?.daily ?? []),
-        weekRevenue: gross,
-        monthRevenue: gross,
-        yearRevenue: gross,
-      });
       setDaily((overviewPayload?.daily ?? []).map((item) => ({ date: item.date, revenue: item.revenue })));
       setServices(servicesPayload?.items ?? []);
       setLoading(false);
@@ -136,7 +159,7 @@ export default function ReportsOverviewPage() {
     return () => {
       active = false;
     };
-  }, [range.startDate, range.endDate]);
+  }, [range.startDate, range.endDate, rangeError]);
 
   const chartData = useMemo(() => daily.map((item) => ({ label: item.date.slice(5), value: item.revenue })), [daily]);
   const periodLabels = formatPeriodRange(range.startDate, range.endDate);
@@ -172,17 +195,21 @@ export default function ReportsOverviewPage() {
         })}
       </section>
 
-      {loading ? (
+      {totalsError ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{totalsError}</div> : null}
+
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {REVENUE_CARDS.map((card, index) => {
+          const total = totals[index];
+          return <StatCard key={card.preset} label={card.label} value={total === null ? "\u2014" : formatCurrency(total)} />;
+        })}
+      </section>
+
+      {rangeError ? (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{rangeError}</div>
+      ) : loading ? (
         <div className="h-72 animate-pulse rounded-xl border border-[var(--border)] bg-white" />
       ) : (
         <>
-          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatCard label="Today's Revenue" value={formatCurrency(totals.todayRevenue)} />
-            <StatCard label="This Week's Revenue" value={formatCurrency(totals.weekRevenue)} />
-            <StatCard label="This Month's Revenue" value={formatCurrency(totals.monthRevenue)} />
-            <StatCard label="This Year's Revenue" value={formatCurrency(totals.yearRevenue)} />
-          </section>
-
           <RevenueChart title="Daily Revenue" data={chartData} />
 
           <section id="top-services" className="rounded-xl border border-[var(--border)] bg-white p-4 scroll-mt-20">
@@ -245,11 +272,4 @@ export default function ReportsOverviewPage() {
       )}
     </div>
   );
-}
-
-function dailyRevenueFor(daysAgo: number, rows: Array<{ date: string; revenue: number }>) {
-  const target = new Date();
-  target.setDate(target.getDate() - daysAgo);
-  const key = toDateString(target);
-  return rows.find((row) => row.date === key)?.revenue ?? 0;
 }
