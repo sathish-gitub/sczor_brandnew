@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git stash)",
+      "Bash(git stash *)",
+      "Bash(git reset)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(*prisma migrate reset*)",
+      "Bash(*db*push*--accept-data-loss*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(.env.save)"
+    ]
+  }
+}

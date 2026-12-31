@@ -66,3 +66,17 @@ Business rules live in `src/lib`; routes and components should reuse them.
 - **Numbering:** invoice numbers and membership codes are allocated inside a `$transaction` under a Postgres advisory lock (`invoiceNumberSequence.ts`, `membershipNumbering.ts`).
 - **Memberships:** a per-salon switch (`SalonSettings.membershipsEnabled`); one active membership per mobile number; each `MembershipTerm` stores a snapshot of the plan and tax at time of sale. `memberships.ts` is safe to import from client code, `membershipsServer.ts` is server-only.
 - **Invoices:** display the GST rate stored on each invoice, not the salon's current setting.
+
+## Standing rules
+
+- Real clients use the live system. Never modify or delete live data. Never connect to the production database or the VPS.
+- Database schema changes must be additive only. Never use `--accept-data-loss` and never reset or drop anything. Tell me before any `prisma db push`.
+- Never use `git stash`, `reset`, `checkout`, `restore` or `clean`. Commit small and often. Never force-push.
+- Do not git push unless I explicitly ask.
+- Never run `npm audit fix --force`.
+- Do not touch `prisma/seed-glamour-demo.ts` and do not add demo data.
+- All dates and day/month boundaries use IST via `src/lib/time.ts`. The server runs in UTC.
+- Money logic (POS, invoices, GST, membership billing, payroll) must be checked against a hand calculation. Existing invoices must keep their stored rates and amounts.
+- Deploy sequence on the VPS: fresh `pg_dump`, `git pull`, `npm install`, `npx prisma generate`, `npx prisma db push` if the schema changed, `npm run build`, `pm2 restart sczor`, then check that the ETag changed.
+- Local database: plain `npx prisma dev` (the default instance, port 51214). Keep that process running.
+- After each task, run `npx tsc --noEmit` and eslint on the changed files and give a short summary of changed files.
