@@ -23,6 +23,7 @@ import { StaffPerformanceBarChart, type StaffPerformancePoint } from "@/componen
 import { LowStockWidget } from "@/components/inventory/LowStockWidget";
 import { PayrollStatusWidget } from "@/components/payroll/PayrollStatusWidget";
 import { getAttendanceStatusStyle, getInactiveStaffLabel } from "@/lib/attendanceStatus";
+import { checkCustomRange } from "@/lib/dateRange";
 import { formatClockTime12Hour } from "@/lib/time";
 
 type DashboardStats = {
@@ -234,6 +235,17 @@ export default function DashboardPage() {
   const [chartsLoading, setChartsLoading] = useState(true);
   const [chartsError, setChartsError] = useState<string | null>(null);
 
+  const customCheck = selectedRange === "custom" ? checkCustomRange(customFrom, customTo) : null;
+  const rangeError = customCheck && !customCheck.ok ? customCheck.error : null;
+
+  // null while the custom range is invalid, so no stats are requested for it.
+  const statsUrl = rangeError
+    ? null
+    : `/api/dashboard/stats?${new URLSearchParams({
+        range: selectedRange,
+        ...(selectedRange === "custom" ? { from: customFrom, to: customTo } : {}),
+      }).toString()}`;
+
   useEffect(() => {
     let active = true;
 
@@ -243,21 +255,15 @@ export default function DashboardPage() {
 
       try {
         const [statsResponse, appointmentsResponse, staffResponse] = await Promise.all([
-          fetch(
-            `/api/dashboard/stats?${new URLSearchParams({
-              range: selectedRange,
-              ...(selectedRange === "custom" && customFrom && customTo ? { from: customFrom, to: customTo } : {}),
-            }).toString()}`,
-            { cache: "no-store" },
-          ),
+          statsUrl ? fetch(statsUrl, { cache: "no-store" }) : null,
           fetch("/api/dashboard/today-appointments", { cache: "no-store" }),
           fetch("/api/dashboard/staff-availability", { cache: "no-store" }),
         ]);
 
         // Stats and appointments are required
-        if (!statsResponse.ok || !appointmentsResponse.ok) {
+        if ((statsResponse && !statsResponse.ok) || !appointmentsResponse.ok) {
           const failedEndpoints: string[] = [];
-          if (!statsResponse.ok) failedEndpoints.push(`stats (${statsResponse.status})`);
+          if (statsResponse && !statsResponse.ok) failedEndpoints.push(`stats (${statsResponse.status})`);
           if (!appointmentsResponse.ok) failedEndpoints.push(`appointments (${appointmentsResponse.status})`);
           
           console.error("Dashboard data loading failed:", failedEndpoints.join(", "));
@@ -271,7 +277,7 @@ export default function DashboardPage() {
         }
 
         // Parse required responses
-        const statsData = (await statsResponse.json()) as DashboardStats;
+        const statsData = statsResponse ? ((await statsResponse.json()) as DashboardStats) : defaultStats;
         const data = (await appointmentsResponse.json()) as DashboardAppointment[] | { appointments: DashboardAppointment[] };
         const appointmentsData = Array.isArray(data) ? data : data.appointments ?? [];
 
@@ -307,40 +313,31 @@ export default function DashboardPage() {
     return () => {
       active = false;
     };
-  }, [selectedRange, customFrom, customTo]);
+  }, [statsUrl]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      void fetch(
-        `/api/dashboard/stats?${new URLSearchParams({
-          range: selectedRange,
-          ...(selectedRange === "custom" && customFrom && customTo ? { from: customFrom, to: customTo } : {}),
-        }).toString()}`,
-        { cache: "no-store" },
-      )
-        .then((r) => r.json() as Promise<DashboardStats>)
-        .then(setStats)
-        .catch(() => null);
-    }, 60_000);
-    return () => clearInterval(interval);
-  }, [selectedRange, customFrom, customTo]);
+    if (!statsUrl) {
+      return;
+    }
 
-  useEffect(() => {
-    function onFocus() {
-      void fetch(
-        `/api/dashboard/stats?${new URLSearchParams({
-          range: selectedRange,
-          ...(selectedRange === "custom" && customFrom && customTo ? { from: customFrom, to: customTo } : {}),
-        }).toString()}`,
-        { cache: "no-store" },
-      )
-        .then((r) => r.json() as Promise<DashboardStats>)
-        .then(setStats)
+    const url = statsUrl;
+
+    function refreshStats() {
+      void fetch(url, { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<DashboardStats>) : null))
+        .then((data) => {
+          if (data) setStats(data);
+        })
         .catch(() => null);
     }
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
-  }, [selectedRange, customFrom, customTo]);
+
+    const interval = setInterval(refreshStats, 60_000);
+    window.addEventListener("focus", refreshStats);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", refreshStats);
+    };
+  }, [statsUrl]);
 
   useEffect(() => {
     let active = true;
@@ -415,7 +412,7 @@ export default function DashboardPage() {
         key: "appointments",
         icon: CalendarPlus,
         label: getCardTitle("appointments", selectedRange, periodLabel),
-        value: stats.todayAppointments.toString(),
+        value: rangeError ? "—" : stats.todayAppointments.toString(),
         trend: periodLabel,
         trendTone: "text-emerald-600",
       },
@@ -423,7 +420,7 @@ export default function DashboardPage() {
         key: "revenue",
         icon: IndianRupee,
         label: getCardTitle("revenue", selectedRange, periodLabel),
-        value: formatCurrency(stats.todayRevenue),
+        value: rangeError ? "—" : formatCurrency(stats.todayRevenue),
         trend: periodLabel,
         trendTone: "text-emerald-600",
       },
@@ -431,7 +428,7 @@ export default function DashboardPage() {
         key: "customers",
         icon: UserPlus,
         label: getCardTitle("customers", selectedRange, periodLabel),
-        value: stats.newCustomers.toString(),
+        value: rangeError ? "—" : stats.newCustomers.toString(),
         trend: periodLabel,
         trendTone: "text-slate-500",
       },
@@ -439,12 +436,12 @@ export default function DashboardPage() {
         key: "staff",
         icon: Users,
         label: "Staff Present",
-        value: `${stats.staffPresent}/${stats.totalStaff}`,
+        value: rangeError ? "—" : `${stats.staffPresent}/${stats.totalStaff}`,
         trend: stats.staffPresentIsAverage ? `${periodLabel} \u00b7 avg/day` : periodLabel,
         trendTone: "text-slate-500",
       },
     ],
-    [stats, selectedRange, periodLabel],
+    [stats, selectedRange, periodLabel, rangeError],
   );
 
   if (loading) {
@@ -492,6 +489,11 @@ export default function DashboardPage() {
             </div>
           ) : null}
         </div>
+        {rangeError ? (
+          <p role="alert" className="mt-2 text-sm text-red-700">
+            {rangeError}
+          </p>
+        ) : null}
       </SectionCard>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

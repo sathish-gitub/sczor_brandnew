@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 
 import { authOptions } from "@/lib/auth";
+import { checkCustomRange } from "@/lib/dateRange";
 import { prisma } from "@/lib/prisma";
-import { countISTWorkingDaysInRange, istDayBounds, istMonthBounds, istWeekBounds, istYearBounds, todayISTDateString } from "@/lib/time";
+import { countISTWorkingDaysInRange, istDayBounds, istMonthBounds, istRangeBounds, istWeekBounds, istYearBounds, todayISTDateString } from "@/lib/time";
 
-function rangeBounds(range: string | null, from: string | null, to: string | null) {
+function rangeBounds(range: string | null) {
   const todayStr = todayISTDateString();
 
   if (range === "week") {
@@ -18,10 +19,6 @@ function rangeBounds(range: string | null, from: string | null, to: string | nul
 
   if (range === "year") {
     return istYearBounds(todayStr);
-  }
-
-  if (range === "custom" && from && to && /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to)) {
-    return { start: istDayBounds(from).start, end: istDayBounds(to).end };
   }
 
   return istDayBounds(todayStr);
@@ -40,7 +37,14 @@ export async function GET(request: Request) {
     const to = url.searchParams.get("to");
 
     const tenantId = session.user.tenantId;
-    const { start, end } = rangeBounds(range, from, to);
+
+    // A bad custom range is an error, never a silent fallback to today.
+    const custom = range === "custom" ? checkCustomRange(from ?? "", to ?? "") : null;
+    if (custom && !custom.ok) {
+      return NextResponse.json({ error: custom.error }, { status: 400 });
+    }
+
+    const { start, end } = custom ? istRangeBounds(custom.fromStr, custom.toStr) : rangeBounds(range);
     const isSingleDayRange = range === null || range === "today";
 
     const [tenant, todayAppointments, todayRevenue, newCustomers, presentAttendanceCount, totalStaff] =
@@ -58,7 +62,7 @@ export async function GET(request: Request) {
         prisma.invoice.aggregate({
           where: {
             tenantId,
-            createdAt: { gte: start, lt: end },
+            invoiceDate: { gte: start, lt: end },
             paymentStatus: "PAID",
           },
           _sum: { total: true },
